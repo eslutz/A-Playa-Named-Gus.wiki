@@ -25,16 +25,6 @@ Gus currently covers the core Jellyfin flow:
 
 App Store readiness work is still in progress. The privacy, signing, screenshots, TestFlight, and submission docs are drafted, but release execution is not complete.
 
-## Wiki Index
-
-- [[Getting Started|Getting-Started]]
-- [[Architecture|Architecture]]
-- [[Features and Platforms|Features-and-Platforms]]
-- [[Testing and Verification|Testing-and-Verification]]
-- [[Contributing|Contributing]]
-- [[Roadmap|Roadmap]]
-- [[App Store Readiness|App-Store-Readiness]]
-
 ## Source Documents
 
 The source repository remains the authority for implementation details:
