@@ -19,7 +19,7 @@ Gus is a client for user-provided Jellyfin servers. Gus itself should not collec
 
 Confirm all privacy claims against final implementation before submission.
 
-## Open M7 Work
+## Open Work
 
 - Add and validate `PrivacyInfo.xcprivacy`.
 - Complete App Privacy answers in App Store Connect.
