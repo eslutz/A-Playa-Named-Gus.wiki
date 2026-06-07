@@ -18,7 +18,7 @@ The detailed source-of-truth roadmap lives in `Documentation/ROADMAP.md`. This w
 
 ## Current App Scope
 
-The current app covers connect, sign-in, browse, search, item detail, playback, settings, downloads, and visionOS Gus Cinema. It uses one generated Xcode project, one multiplatform SwiftUI app target, and only `jellyfin-sdk-swift` as a runtime dependency.
+A Playa Named Gus currently covers connect, sign-in, browse, search, item detail, playback, settings, downloads, and visionOS Gus Cinema. It uses one generated Xcode project, one multiplatform SwiftUI app target, and only `jellyfin-sdk-swift` as a runtime dependency.
 
 ## M7 App Store Readiness
 

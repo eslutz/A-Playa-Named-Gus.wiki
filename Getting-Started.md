@@ -1,6 +1,6 @@
 # Getting Started
 
-This page is for contributors setting up Gus locally.
+This page is for contributors setting up A Playa Named Gus locally.
 
 ## Requirements
 
@@ -18,19 +18,19 @@ brew install xcodegen
 ## Clone and Generate the Project
 
 ```sh
-git clone https://github.com/eslutz/Gus.git
-cd Gus
+git clone https://github.com/eslutz/A-Playa-Named-Gus.git
+cd 'A Playa Named Gus'
 xcodegen generate
 ```
 
-`Gus.xcodeproj` is generated output and is intentionally not committed. The source of truth is `project.yml`.
+`A Playa Named Gus.xcodeproj` is generated output and is intentionally not committed. The source of truth is `project.yml`.
 
 Run `xcodegen generate` after adding, removing, or renaming source/resource files. XcodeGen globs the file tree when the project is generated, so new files are invisible to `xcodebuild` until regeneration.
 
 ## Resolve Packages
 
 ```sh
-xcodebuild -resolvePackageDependencies -project Gus.xcodeproj -scheme Gus
+xcodebuild -resolvePackageDependencies -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus'
 ```
 
 The only third-party runtime dependency is `jellyfin-sdk-swift`.
@@ -40,40 +40,40 @@ The only third-party runtime dependency is `jellyfin-sdk-swift`.
 First list the destinations installed on the current machine:
 
 ```sh
-xcodebuild -showdestinations -project Gus.xcodeproj -scheme Gus
+xcodebuild -showdestinations -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus'
 ```
 
 Example build commands:
 
 ```sh
-xcodebuild -project Gus.xcodeproj -scheme Gus -destination 'platform=iOS Simulator,name=iPhone 17' build
-xcodebuild -project Gus.xcodeproj -scheme Gus -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M5)' build
-xcodebuild -project Gus.xcodeproj -scheme Gus -destination 'platform=tvOS Simulator,name=Apple TV 4K (3rd generation)' build
-xcodebuild -project Gus.xcodeproj -scheme Gus -destination 'platform=macOS' build
+xcodebuild -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus' -destination 'platform=iOS Simulator,name=iPhone 17' build
+xcodebuild -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus' -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M5)' build
+xcodebuild -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus' -destination 'platform=tvOS Simulator,name=Apple TV 4K (3rd generation)' build
+xcodebuild -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus' -destination 'platform=macOS' build
 ```
 
 For visionOS, target by simulator ID when multiple "Apple Vision Pro" simulators exist:
 
 ```sh
-xcodebuild -project Gus.xcodeproj -scheme Gus -destination 'platform=visionOS Simulator,id=<UUID>' build
+xcodebuild -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus' -destination 'platform=visionOS Simulator,id=<UUID>' build
 ```
 
 ## Run Tests
 
 ```sh
-xcodebuild test -project Gus.xcodeproj -scheme Gus -destination 'platform=iOS Simulator,name=iPhone 17'
+xcodebuild test -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus' -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
 Run a single Swift Testing test with:
 
 ```sh
-xcodebuild test -project Gus.xcodeproj -scheme Gus -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:GusTests/<Suite>/<test>
+xcodebuild test -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus' -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:GusTests/<Suite>/<test>
 ```
 
 If Swift Testing selector matching is uncertain, run the whole `GusTests` target:
 
 ```sh
-xcodebuild test -project Gus.xcodeproj -scheme Gus -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:GusTests
+xcodebuild test -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus' -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:GusTests
 ```
 
 ## Format and Validate Strings

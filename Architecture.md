@@ -1,6 +1,6 @@
 # Architecture
 
-Gus is one multiplatform SwiftUI app target with five supported destinations: iOS, iPadOS, tvOS, visionOS, and macOS.
+A Playa Named Gus is one multiplatform SwiftUI app target with five supported destinations: iOS, iPadOS, tvOS, visionOS, and macOS.
 
 ## Native-First Mandate
 

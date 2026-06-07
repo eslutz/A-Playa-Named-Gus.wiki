@@ -1,6 +1,6 @@
 # App Store Readiness
 
-Gus has draft App Store readiness documents, but the App Store milestone is not complete.
+A Playa Named Gus has draft App Store readiness documents, but the App Store milestone is not complete.
 
 ## Source Packet
 
@@ -15,7 +15,7 @@ Draft materials live in `Documentation/AppStore/`:
 
 ## Current Positioning
 
-Gus is a client for user-provided Jellyfin servers. Gus itself should not collect user data for the developer, but it connects to user-controlled servers and stores local app data such as server records, tokens, preferences, and downloads.
+A Playa Named Gus is a client for user-provided Jellyfin servers. A Playa Named Gus itself should not collect user data for the developer, but it connects to user-controlled servers and stores local app data such as server records, tokens, preferences, and downloads.
 
 Confirm all privacy claims against final implementation before submission.
 

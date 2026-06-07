@@ -1,6 +1,6 @@
 # Contributing
 
-Gus is being prepared as an open source Apple-first Jellyfin client. Contributions should preserve the project constraints and platform feel.
+A Playa Named Gus is being prepared as an open source Apple-first Jellyfin client. Contributions should preserve the project constraints and platform feel.
 
 ## Before You Start
 
@@ -22,7 +22,7 @@ Gus is being prepared as an open source Apple-first Jellyfin client. Contributio
 
 ## Working with `project.yml`
 
-`project.yml` is the project source of truth. `Gus.xcodeproj` is generated output.
+`project.yml` is the project source of truth. `A Playa Named Gus.xcodeproj` is generated output.
 
 Run:
 
@@ -49,7 +49,7 @@ Scripts/format.sh
 swiftformat Sources Tests --lint
 jq empty Resources/Localizable.xcstrings
 git diff --check
-xcodebuild test -project Gus.xcodeproj -scheme Gus -destination 'platform=iOS Simulator,name=iPhone 17'
+xcodebuild test -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus' -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
 For broader changes, also build iOS, iPadOS, tvOS, macOS, and visionOS destinations.

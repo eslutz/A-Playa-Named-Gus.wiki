@@ -1,6 +1,6 @@
 # Testing and Verification
 
-This page captures the normal validation flow for Gus changes.
+This page captures the normal validation flow for A Playa Named Gus changes.
 
 ## Before Building
 
@@ -13,7 +13,7 @@ xcodegen generate
 Then resolve packages if needed:
 
 ```sh
-xcodebuild -resolvePackageDependencies -project Gus.xcodeproj -scheme Gus
+xcodebuild -resolvePackageDependencies -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus'
 ```
 
 ## Formatting and Static Checks
@@ -32,7 +32,7 @@ All new or changed user-facing strings belong in `Resources/Localizable.xcstring
 Run the full iOS test action:
 
 ```sh
-xcodebuild test -project Gus.xcodeproj -scheme Gus -destination 'platform=iOS Simulator,name=iPhone 17'
+xcodebuild test -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus' -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
 `GusTests` uses Swift Testing for pure logic. `GusUITests` intentionally stays narrow and verifies that the app launches to the Connect screen.
@@ -54,17 +54,17 @@ Useful test coverage areas include:
 Use `-showdestinations` first because simulator names and IDs change across Xcode installs:
 
 ```sh
-xcodebuild -showdestinations -project Gus.xcodeproj -scheme Gus
+xcodebuild -showdestinations -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus'
 ```
 
 Then build each supported destination:
 
 ```sh
-xcodebuild -project Gus.xcodeproj -scheme Gus -destination 'platform=iOS Simulator,name=iPhone 17' build
-xcodebuild -project Gus.xcodeproj -scheme Gus -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M5)' build
-xcodebuild -project Gus.xcodeproj -scheme Gus -destination 'platform=tvOS Simulator,name=Apple TV 4K (3rd generation)' build
-xcodebuild -project Gus.xcodeproj -scheme Gus -destination 'platform=macOS' build
-xcodebuild -project Gus.xcodeproj -scheme Gus -destination 'platform=visionOS Simulator,id=<UUID>' build
+xcodebuild -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus' -destination 'platform=iOS Simulator,name=iPhone 17' build
+xcodebuild -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus' -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M5)' build
+xcodebuild -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus' -destination 'platform=tvOS Simulator,name=Apple TV 4K (3rd generation)' build
+xcodebuild -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus' -destination 'platform=macOS' build
+xcodebuild -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus' -destination 'platform=visionOS Simulator,id=<UUID>' build
 ```
 
 ## Manual Verification

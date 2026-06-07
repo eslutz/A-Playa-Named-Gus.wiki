@@ -1,6 +1,6 @@
 # Features and Platforms
 
-Gus targets iOS, iPadOS, tvOS, visionOS, and macOS from a single SwiftUI app target.
+A Playa Named Gus targets iOS, iPadOS, tvOS, visionOS, and macOS from a single SwiftUI app target.
 
 ## Core Features
 

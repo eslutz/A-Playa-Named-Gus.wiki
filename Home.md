@@ -1,8 +1,8 @@
-# Gus
+# A Playa Named Gus
 
-Gus is an Apple-first, multiplatform Jellyfin client for iOS, iPadOS, tvOS, visionOS, and macOS. The project goal is one native SwiftUI app that feels first-party on every Apple platform while staying small, reviewable, and dependency-light.
+A Playa Named Gus is an Apple-first, multiplatform Jellyfin client for iOS, iPadOS, tvOS, visionOS, and macOS. The project goal is one native SwiftUI app that feels first-party on every Apple platform while staying small, reviewable, and dependency-light.
 
-The app is named for *Psych* - "A Playa Named Gus." Bundle identifier: `dev.ericslutz.gus`.
+Bundle identifier: `dev.ericslutz.gus`.
 
 ## Project Principles
 
@@ -14,7 +14,7 @@ The app is named for *Psych* - "A Playa Named Gus." Bundle identifier: `dev.eric
 
 ## Current Status
 
-Gus currently covers the core Jellyfin flow:
+A Playa Named Gus currently covers the core Jellyfin flow:
 
 - Connect to a Jellyfin server.
 - Sign in with credentials or Quick Connect.
