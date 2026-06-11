@@ -30,13 +30,25 @@ A Playa Named Gus covers the full Jellyfin client flow and a broad feature set:
 
 App Store readiness work is in progress: the privacy manifest is bundled and the readiness packet is drafted, but App Store Connect setup, signing/archive validation, screenshots, TestFlight, and submission are not complete.
 
+Community questions, ideas, and feedback live in [GitHub Discussions](https://github.com/eslutz/A-Playa-Named-Gus/discussions).
+
+## Wiki Pages
+
+- [[Getting Started|Getting-Started]]
+- [[Features and Platforms|Features-and-Platforms]]
+- [[Architecture|Architecture]]
+- [[Roadmap|Roadmap]]
+- [[Testing and Verification|Testing-and-Verification]]
+- [[App Store Readiness|App-Store-Readiness]]
+- [[Contributing|Contributing]]
+
 ## Source Documents
 
 The source repository remains the authority for implementation details:
 
-- `README.md` - compact project summary and build commands.
-- `AGENTS.md` / `CLAUDE.md` - maintainer and agent working context.
-- `Documentation/ROADMAP.md` - milestone plan to App Store submission.
-- `Documentation/adr/` - accepted architecture decisions (ADR 0001–0010).
-- `Documentation/AppStore/` - App Store readiness packet.
-- `Documentation/watchos-brief.md`, `family-safety-brief.md`, `visionos-3d-playback-plan.md` - feature briefs and acceptance artifacts.
+- [`README.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/README.md) - compact project summary and build commands.
+- [`AGENTS.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/AGENTS.md) / [`CLAUDE.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/CLAUDE.md) - maintainer and agent working context.
+- [`Documentation/ROADMAP.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/Documentation/ROADMAP.md) - milestone plan to App Store submission.
+- [`Documentation/adr/`](https://github.com/eslutz/A-Playa-Named-Gus/tree/main/Documentation/adr) - accepted architecture decisions (ADR 0001–0010).
+- [`Documentation/AppStore/`](https://github.com/eslutz/A-Playa-Named-Gus/tree/main/Documentation/AppStore) - App Store readiness packet.
+- [`Documentation/watchos-brief.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/Documentation/watchos-brief.md), [`family-safety-brief.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/Documentation/family-safety-brief.md), and [`visionos-3d-playback-plan.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/Documentation/visionos-3d-playback-plan.md) - feature briefs and acceptance artifacts.

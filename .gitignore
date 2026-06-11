@@ -1,0 +1,4 @@
+# Local Claude Code guidance — not a wiki page, must not be published.
+# (In a GitHub wiki repo every committed .md becomes a public page.)
+CLAUDE.md
+.claude/

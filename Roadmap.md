@@ -1,6 +1,6 @@
 # Roadmap
 
-The detailed source-of-truth roadmap lives in `Documentation/ROADMAP.md`. This wiki page summarizes the current milestone shape.
+The detailed source-of-truth roadmap lives in [`Documentation/ROADMAP.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/Documentation/ROADMAP.md). This wiki page summarizes the current milestone shape.
 
 ## Milestone Summary
 

@@ -5,8 +5,8 @@ A Playa Named Gus is being prepared as an open source Apple-first Jellyfin clien
 ## Before You Start
 
 - Read [[Architecture|Architecture]].
-- Check `Documentation/ROADMAP.md` for current milestone scope.
-- Look for existing issues or discussions before opening duplicates.
+- Check the live roadmap in [`Documentation/ROADMAP.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/Documentation/ROADMAP.md) for current milestone scope.
+- Check existing [issues](https://github.com/eslutz/A-Playa-Named-Gus/issues) and [discussions](https://github.com/eslutz/A-Playa-Named-Gus/discussions) before opening duplicates.
 - Keep changes narrowly scoped.
 
 ## Design and Implementation Standards

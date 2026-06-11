@@ -114,3 +114,10 @@ Use a real or demo Jellyfin server and verify:
 - On visionOS, enter Gus Cinema and test spatial/stereo fallback behavior where device support exists.
 
 When locating a built `.app`, scope `find` to the correct product directory such as `Debug-iphonesimulator` or `Debug-appletvsimulator`. A broad `find build` can return another platform's product and cause simulator install failures.
+
+## Useful Source Links
+
+- [[Architecture|Architecture]]
+- [[Testing and Verification|Testing-and-Verification]]
+- [`AGENTS.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/AGENTS.md)
+- [`Documentation/ROADMAP.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/Documentation/ROADMAP.md)
