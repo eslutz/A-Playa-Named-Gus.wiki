@@ -16,7 +16,7 @@ A Playa Named Gus is being prepared as an open source Apple-first Jellyfin clien
 - Keep Jellyfin-specific API/DTO assumptions behind the media-server provider boundary in `Sources/Providers` (ADR 0008).
 - Use SwiftUI and Observation idioms.
 - Keep platform divergence in `Sources/Platform` or very small guarded modifiers.
-- Use AVKit for playback and Jellyfin server transcoding for format compatibility.
+- Use AVKit for playback. Direct play is the default for hardware-supported formats; Jellyfin server transcoding is the fallback for format compatibility.
 - Use Security framework for secrets.
 - Use `Codable`, `FileManager`, `URLSession`, OSLog, and String Catalogs before custom systems.
 - Respect Dynamic Type, VoiceOver, tvOS focus, pointer/hover, safe areas, and platform navigation conventions.

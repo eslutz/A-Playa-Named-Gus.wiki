@@ -16,10 +16,11 @@ A Playa Named Gus targets iOS, iPadOS, tvOS, visionOS, and macOS from a single S
 | Global search | Implemented |
 | Item detail metadata | Implemented |
 | Series, seasons, episodes | Implemented |
-| AVKit video playback | Implemented |
-| Playback progress reporting | Implemented |
-| Audio and subtitle track selection | Implemented |
-| Chapters and next-up prompt | Implemented |
+| AVKit video playback | Implemented (direct play at original quality where hardware supports it; HEVC-preferred HLS fallback) |
+| Playback progress reporting | Implemented (pause/resume report immediately) |
+| Audio and subtitle track selection | Implemented (instant in-place switching on direct-played files) |
+| Streaming quality and auto-play settings | Implemented (Settings → Playback) |
+| Chapters, next-up prompt, and episode auto-play | Implemented |
 | Now Playing metadata | Implemented, device verification still matters |
 | AirPlay and PiP surfaces | Implemented where supported, manual verification still matters |
 | Music and audiobook playback | Implemented (queue, shuffle/repeat, speed, chapters) |
@@ -69,6 +70,7 @@ A Playa Named Gus targets iOS, iPadOS, tvOS, visionOS, and macOS from a single S
 - Native split navigation.
 - Menu commands and keyboard shortcuts.
 - Downloads and AVKit playback.
+- Video opens in a dedicated resizable player window (green-button fullscreen) rather than a sheet.
 - Window sizing and sidebar state restoration.
 
 ### watchOS (companion)

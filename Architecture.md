@@ -88,10 +88,14 @@ Content deep links are the shared entry point for system integration (`Models/Co
 
 ## Playback
 
-Video playback is pure AVKit. `StreamURLBuilder` POSTs `Paths.getPostedPlaybackInfo` with a `DeviceProfile` biased toward HLS transcoding so `AVPlayer` always receives a playable container. `PlaybackStore` owns the active `AVPlayer`, playback state, stream selections, reporting, and teardown.
+Video playback is pure AVKit. `StreamURLBuilder` POSTs `Paths.getPostedPlaybackInfo` with a `DeviceProfile` that leans **direct play** for everything the device's hardware genuinely decodes (`DevicePlaybackCapabilities` gates HEVC/AV1 on `VTIsHardwareDecodeSupported` and HDR ranges on `AVPlayer.eligibleForHDRPlayback`), falling back to HEVC-preferred fMP4 HLS transcoding with multichannel audio and manifest-delivered text subtitles only when the source needs it. `PlaybackStore` owns the active `AVPlayer`, playback state, stream selections, reporting, and teardown.
 
-- iOS/iPadOS use `AVPlayerViewController` (PiP); macOS uses `AVPlayerView`; tvOS uses the focus-engine controller via a representable; visionOS uses SwiftUI `VideoPlayer`.
-- `NowPlayingController` feeds `MPNowPlayingInfoCenter` / `MPRemoteCommandCenter`.
+- iOS/iPadOS use `AVPlayerViewController` (PiP); macOS uses `AVPlayerView` in a dedicated resizable player window (`GusPlayerWindow` scene — not a sheet); tvOS uses the focus-engine controller via a representable; visionOS uses SwiftUI `VideoPlayer`.
+- `AVPlayerItem.externalMetadata` feeds the system title/info chrome (except macOS, which lacks the API).
+- `NowPlayingController` feeds `MPNowPlayingInfoCenter` / `MPRemoteCommandCenter`; on iOS, AVKit's automatic publishing is disabled so there is a single Now Playing writer.
+- Track switching is in place via `AVMediaSelection` on direct-played files (`PlaybackMediaSelectionMatcher`, ordinal + language matching) with a server-side rebuild fallback for transcoded streams.
+- At natural end, playback auto-plays the next episode (Settings toggle, default on) or dismisses the player; pause/resume report to the server immediately.
+- A Settings-backed Streaming Quality picker (`PlaybackQuality`: Maximum/High/Medium/Low) caps the negotiated bitrate.
 
 Songs and audiobooks play through a separate `AudioPlayerStore` + `AudioPlayerView` (queue, shuffle/repeat, playback speed, chapters) over the Jellyfin universal audio endpoint. `playerPresentation` routes by `MediaItem.isAudioPlayable`.
 

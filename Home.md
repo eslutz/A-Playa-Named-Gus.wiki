@@ -19,7 +19,7 @@ A Playa Named Gus covers the full Jellyfin client flow and a broad feature set:
 - Connect to a Jellyfin server, including user-initiated local discovery.
 - Sign in with credentials or Quick Connect, with multi-server / multi-user switching.
 - Browse home sections, libraries, search results, item details, and series seasons/episodes.
-- Play video through AVKit with Now Playing metadata, chapters, track selection, next-up prompts, and AirPlay/PiP surfaces where supported.
+- Play video through AVKit with direct play at original quality where the device's hardware supports it (HEVC/HDR/surround preserved), Now Playing metadata, chapters, track selection, episode auto-play, a streaming-quality setting, and AirPlay/PiP surfaces where supported.
 - Play music and audiobooks through a dedicated audio engine (queue, shuffle/repeat, playback speed, chapters).
 - Browse photo libraries, Live TV / DVR, and book libraries (in-app EPUB reading on iOS/iPadOS).
 - Use background-capable offline downloads on iOS, iPadOS, macOS, and visionOS.

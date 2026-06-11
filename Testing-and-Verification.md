@@ -83,8 +83,12 @@ Automated tests do not replace device and server smoke testing. For user-facing 
 
 - Connect, sign in, restore session, and sign out.
 - Home, library, search, item detail, and series navigation.
-- Video playback start, progress reporting, pause, seek, stop, chapters, and next-up prompt.
-- Audio/subtitle stream switching.
+- Video playback start, progress reporting (pause/resume report immediately), pause, seek, stop, chapters, and next-up prompt.
+- Direct play of hardware-supported formats (HEVC/HDR/surround preserved) and HLS fallback for the rest.
+- Audio/subtitle stream switching — instant in-place on direct-played files; server rebuild on transcodes; text subtitles ride the manifest rather than forcing burn-in.
+- Episode auto-play at natural end (and the Settings → Playback toggle), player auto-dismissal when nothing is queued.
+- Streaming Quality setting caps the negotiated bitrate.
+- macOS dedicated player window (resizable, fullscreen-capable).
 - Music and audiobook playback (queue, shuffle/repeat, speed, chapters).
 - Photo, Live TV, and book browsing; EPUB reading on iOS/iPadOS.
 - Now Playing artwork and remote commands.

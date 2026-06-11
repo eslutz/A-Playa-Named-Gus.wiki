@@ -110,6 +110,10 @@ Use a real or demo Jellyfin server and verify:
 - Browse Home, Search, Library, Item Detail, Settings, and Downloads.
 - Start video playback; play a song or audiobook through the audio player.
 - Verify track selection, chapters, next-up prompt, Now Playing, AirPlay, and PiP where the platform supports them.
+- Verify direct play of a compatible file (HEVC/HDR/surround preserved) and instant audio/subtitle switching on it; verify a text-subtitle selection on an incompatible file triggers a transcode with subtitles in the manifest.
+- Let an episode reach its natural end: it should auto-play the next episode (Settings → Playback toggle) or close the player.
+- Change Settings → Playback → Streaming Quality and confirm a lower cap forces a transcode.
+- On macOS, confirm video opens in its own resizable player window (green-button fullscreen works).
 - On non-tvOS platforms, start, pause, resume, delete, and play from an offline download.
 - On visionOS, enter Gus Cinema and test spatial/stereo fallback behavior where device support exists.
 
