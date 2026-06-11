@@ -4,10 +4,12 @@ This page is for contributors setting up A Playa Named Gus locally.
 
 ## Requirements
 
-- macOS with a modern Xcode install that supports iOS, tvOS, visionOS, and macOS SDKs.
+- macOS with a modern Xcode install (Xcode 26.5 baseline) that supports the iOS, tvOS, visionOS, macOS, and watchOS SDKs.
 - Xcode command line tools selected with `xcode-select`.
 - XcodeGen installed locally.
-- A Jellyfin server for manual smoke testing.
+- A Jellyfin server for manual smoke testing (or the bundled demo server — see below).
+
+Deployment targets: iOS 18.0, tvOS 18.0, visionOS 2.0, macOS 15.0, watchOS 11.0.
 
 Install XcodeGen once:
 
@@ -33,7 +35,7 @@ Run `xcodegen generate` after adding, removing, or renaming source/resource file
 xcodebuild -resolvePackageDependencies -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus'
 ```
 
-The only third-party runtime dependency is `jellyfin-sdk-swift`.
+Runtime dependencies are `jellyfin-sdk-swift` and — on iOS/iPadOS only — the Readium toolkit for in-app EPUB reading (ADR 0009). XcodeGen is a build-time dev tool, not a shipped dependency.
 
 ## Build
 
@@ -43,7 +45,7 @@ First list the destinations installed on the current machine:
 xcodebuild -showdestinations -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus'
 ```
 
-Example build commands:
+Example build commands (names match a stock Xcode 26.5 install — verify with `-showdestinations`, as simulator names drift between Xcode versions):
 
 ```sh
 xcodebuild -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus' -destination 'platform=iOS Simulator,name=iPhone 17' build
@@ -52,28 +54,39 @@ xcodebuild -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus' -d
 xcodebuild -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus' -destination 'platform=macOS' build
 ```
 
-For visionOS, target by simulator ID when multiple "Apple Vision Pro" simulators exist:
+For visionOS, target by simulator ID because more than one "Apple Vision Pro" simulator can exist:
 
 ```sh
 xcodebuild -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus' -destination 'platform=visionOS Simulator,id=<UUID>' build
 ```
 
-## Run Tests
+Build the watchOS companion with its own scheme:
 
 ```sh
-xcodebuild test -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus' -destination 'platform=iOS Simulator,name=iPhone 17'
+xcodebuild -project 'A Playa Named Gus.xcodeproj' -scheme 'Gus watchOS' -destination 'generic/platform=watchOS Simulator' build
+```
+
+## Run Tests
+
+The `A Playa Named Gus` scheme is build-only. Use the per-platform test schemes for the test action. The `Gus <platform> Unit Tests` schemes run the Swift Testing bundles only (these are the CI lanes); the `Gus <platform> Tests` schemes also run the narrow launch UI tests.
+
+```sh
+xcodebuild test -project 'A Playa Named Gus.xcodeproj' -scheme 'Gus iOS Unit Tests' -destination 'platform=iOS Simulator,name=iPhone 17'
+xcodebuild test -project 'A Playa Named Gus.xcodeproj' -scheme 'Gus tvOS Unit Tests' -destination 'platform=tvOS Simulator,name=Apple TV 4K (3rd generation)'
+xcodebuild test -project 'A Playa Named Gus.xcodeproj' -scheme 'Gus macOS Unit Tests' -destination 'platform=macOS'
+xcodebuild test -project 'A Playa Named Gus.xcodeproj' -scheme 'Gus visionOS Unit Tests' -destination 'platform=visionOS Simulator,id=<UUID>'
 ```
 
 Run a single Swift Testing test with:
 
 ```sh
-xcodebuild test -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus' -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:GusTests/<Suite>/<test>
+xcodebuild test -project 'A Playa Named Gus.xcodeproj' -scheme 'Gus iOS Unit Tests' -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:GusTests/<Suite>/<test>
 ```
 
 If Swift Testing selector matching is uncertain, run the whole `GusTests` target:
 
 ```sh
-xcodebuild test -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus' -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:GusTests
+xcodebuild test -project 'A Playa Named Gus.xcodeproj' -scheme 'Gus iOS Unit Tests' -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:GusTests
 ```
 
 ## Format and Validate Strings
@@ -84,6 +97,10 @@ swiftformat Sources Tests --lint
 jq empty Resources/Localizable.xcstrings
 ```
 
+## Demo Server
+
+`Scripts/demo-server.sh` runs a local Jellyfin container over the rights-cleared `sample_media/` folder (git-ignored). Debug builds sign straight in via the `--gus-demo-server` launch argument or the Connect screen's demo button. See `Documentation/AppStore/demo-server.md`.
+
 ## Manual Smoke Test
 
 Use a real or demo Jellyfin server and verify:
@@ -91,7 +108,7 @@ Use a real or demo Jellyfin server and verify:
 - Connect to a server.
 - Sign in or use Quick Connect.
 - Browse Home, Search, Library, Item Detail, Settings, and Downloads.
-- Start playback.
+- Start video playback; play a song or audiobook through the audio player.
 - Verify track selection, chapters, next-up prompt, Now Playing, AirPlay, and PiP where the platform supports them.
 - On non-tvOS platforms, start, pause, resume, delete, and play from an offline download.
 - On visionOS, enter Gus Cinema and test spatial/stereo fallback behavior where device support exists.

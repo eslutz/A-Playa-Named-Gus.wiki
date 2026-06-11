@@ -12,7 +12,8 @@ A Playa Named Gus is being prepared as an open source Apple-first Jellyfin clien
 ## Design and Implementation Standards
 
 - Prefer Apple/system APIs over custom code.
-- Do not add runtime dependencies without an explicit maintainer decision.
+- Do not add runtime dependencies without an explicit maintainer decision and an ADR. The only runtime dependencies are `jellyfin-sdk-swift` and — on iOS/iPadOS only — the Readium toolkit for EPUB reading (ADR 0009).
+- Keep Jellyfin-specific API/DTO assumptions behind the media-server provider boundary in `Sources/Providers` (ADR 0008).
 - Use SwiftUI and Observation idioms.
 - Keep platform divergence in `Sources/Platform` or very small guarded modifiers.
 - Use AVKit for playback and Jellyfin server transcoding for format compatibility.
@@ -49,10 +50,10 @@ Scripts/format.sh
 swiftformat Sources Tests --lint
 jq empty Resources/Localizable.xcstrings
 git diff --check
-xcodebuild test -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus' -destination 'platform=iOS Simulator,name=iPhone 17'
+xcodebuild test -project 'A Playa Named Gus.xcodeproj' -scheme 'Gus iOS Unit Tests' -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
-For broader changes, also build iOS, iPadOS, tvOS, macOS, and visionOS destinations.
+The `A Playa Named Gus` scheme is build-only; use the `Gus <platform> Unit Tests` schemes for the test action. For broader changes, also build the iOS, iPadOS, tvOS, macOS, visionOS, and watchOS destinations.
 
 ## Issues and Discussions
 
