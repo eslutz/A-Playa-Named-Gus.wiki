@@ -4,7 +4,7 @@ This page is for contributors setting up A Playa Named Gus locally.
 
 ## Requirements
 
-- macOS with a modern Xcode install (Xcode 26.5 baseline) that supports the iOS, tvOS, visionOS, macOS, and watchOS SDKs.
+- macOS with a modern Xcode install (Xcode 27.0 baseline) that supports the iOS, tvOS, visionOS, macOS, and watchOS SDKs.
 - Xcode command line tools selected with `xcode-select`.
 - XcodeGen installed locally.
 - A Jellyfin server for manual smoke testing (or the bundled demo server — see below).
@@ -45,7 +45,7 @@ First list the destinations installed on the current machine:
 xcodebuild -showdestinations -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus'
 ```
 
-Example build commands (names match a stock Xcode 26.5 install — verify with `-showdestinations`, as simulator names drift between Xcode versions):
+Example build commands (names match a stock Xcode 27.0 install — verify with `-showdestinations`, as simulator names drift between Xcode versions):
 
 ```sh
 xcodebuild -project 'A Playa Named Gus.xcodeproj' -scheme 'A Playa Named Gus' -destination 'platform=iOS Simulator,name=iPhone 17' build

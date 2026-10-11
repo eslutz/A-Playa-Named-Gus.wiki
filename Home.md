@@ -25,7 +25,7 @@ A Playa Named Gus covers the full Jellyfin client flow and a broad feature set:
 - Use background-capable offline downloads on iOS, iPadOS, macOS, and visionOS.
 - Enter the visionOS Gus Cinema immersive playback space, including SBS/TAB and MV-HEVC stereo.
 - Drive playback from a watchOS companion (remote control, quick resume, browse, on-watch audio).
-- Integrate with the system via deep links, Handoff, Core Spotlight, Siri/App Intents, a content-aware tvOS Top Shelf, and an iOS CarPlay audio surface.
+- Integrate with the system via deep links, Handoff, Core Spotlight, Siri/App Intents, a content-aware tvOS Top Shelf. iOS CarPlay templates remain inert and unwired pending Apple entitlement approval.
 - Family-safety content gating tied to the Declared Age Range.
 
 App Store readiness work is in progress: the privacy manifest is bundled and the readiness packet is drafted, but App Store Connect setup, signing/archive validation, screenshots, TestFlight, and submission are not complete.
@@ -52,3 +52,7 @@ The source repository remains the authority for implementation details:
 - [`Documentation/adr/`](https://github.com/eslutz/A-Playa-Named-Gus/tree/main/Documentation/adr) - accepted architecture decisions (ADR 0001–0010).
 - [`Documentation/AppStore/`](https://github.com/eslutz/A-Playa-Named-Gus/tree/main/Documentation/AppStore) - App Store readiness packet.
 - [`Documentation/watchos-brief.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/Documentation/watchos-brief.md), [`family-safety-brief.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/Documentation/family-safety-brief.md), and [`visionos-3d-playback-plan.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/Documentation/visionos-3d-playback-plan.md) - feature briefs and acceptance artifacts.
+
+- [[Release and TestFlight|Release-and-TestFlight]]
+
+- [[Release validation plan|Release-Validation-Plan]]

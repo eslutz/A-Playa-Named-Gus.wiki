@@ -24,7 +24,7 @@ Feature briefs (acceptance artifacts) live one level up in `Documentation/`: `fa
 
 ## Current Positioning
 
-A Playa Named Gus is a client for user-provided Jellyfin servers. The app itself does not collect user data for the developer, but it connects to user-controlled servers and stores local app data such as server records, tokens, preferences, and downloads. The bundled `Resources/PrivacyInfo.xcprivacy` declares no tracking and no collected data types, with required-reason API entries for Disk Space (`85F4.1`) and UserDefaults (`CA92.1`). The watch target carries the same manifest.
+A Playa Named Gus is a client for user-provided Jellyfin servers. The app itself does not collect user data for the developer, but it connects to user-controlled servers and stores local app data such as server records, tokens, preferences, and downloads. The bundled `Resources/PrivacyInfo.xcprivacy` declares no tracking and no collected data types, with required-reason API entries for Disk Space (`E174.1`) and UserDefaults (`CA92.1`). The watch target carries the same manifest.
 
 Confirm all privacy claims against final implementation before submission.
 
@@ -51,3 +51,8 @@ Areas to audit before submission:
 - Clear support and privacy URLs.
 
 Do not treat this page as legal advice. It is an implementation checklist for maintainers preparing the submission.
+
+
+## Completed local validation
+
+The full candidate now has passing platform builds/unit/UI/state checks and four unsigned Release archives, including embedded privacy/version inspection. The app repository final VALIDATION.md records exact scope and remaining gates. Full iPad contrast is blocked by the native SDK sampler; physical/assistive acceptance, minimum OS, five upstream concurrency boundaries, portal access, approved capabilities, distribution signing, upload and TestFlight installation remain open. Local website/wiki commits are not publication.

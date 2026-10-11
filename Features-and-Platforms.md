@@ -33,7 +33,7 @@ A Playa Named Gus targets iOS, iPadOS, tvOS, visionOS, and macOS from a single S
 | Content-aware tvOS Top Shelf | Implemented |
 | CarPlay audio surface | Implemented, gated on the `carplay-audio` entitlement |
 | Family-safety content gating | Implemented |
-| SyncPlay / remote sessions | Implemented, Jellyfin-gated |
+| SharePlay / remote sessions | Implemented; SharePlay uses Apple Group Activities with item-detail system launch, remote sessions remain Jellyfin-gated |
 | watchOS companion | Implemented (on-device verification matrix pending) |
 | visionOS Gus Cinema | Implemented |
 | visionOS spatial/stereo playback | Implemented with direct-play requirements and graceful fallback |
@@ -54,6 +54,7 @@ A Playa Named Gus targets iOS, iPadOS, tvOS, visionOS, and macOS from a single S
 
 - Native focus-driven layout.
 - `AVPlayerViewController` playback surface.
+- SharePlay can join and coordinate incoming sessions; Apple does not expose the native SharePlay sharing controller on tvOS.
 - Content-aware Top Shelf surfacing Continue Watching plus Home/Search/Settings routes.
 - Offline downloads are intentionally unavailable.
 
@@ -70,6 +71,7 @@ A Playa Named Gus targets iOS, iPadOS, tvOS, visionOS, and macOS from a single S
 - Native split navigation.
 - Menu commands and keyboard shortcuts.
 - Downloads and AVKit playback.
+- Native SharePlay sharing sheet from item detail for eligible media.
 - Video opens in a dedicated resizable player window (green-button fullscreen) rather than a sheet.
 - Window sizing and sidebar state restoration.
 
@@ -88,3 +90,21 @@ A Playa Named Gus targets iOS, iPadOS, tvOS, visionOS, and macOS from a single S
 - MVC 3D decoding is unsupported because Apple platforms do not provide a usable decoder.
 - Offline subtitle sidecar downloads are not in the current download scope.
 - Additional media-server backends (e.g. Emby) are deliberately out of the 1.0 scope; the provider boundary keeps the path open.
+
+## Downloaded media and transfer feedback
+
+The Downloaded tab/sidebar is the local library for completed media on the current device and account. Search/filter locally, browse shows by season, and start a movie, episode, audio item, or supported book directly. Manage Downloads opens transfer controls and storage information. Missing or incomplete files are not offered as playable; artwork uses a saved thumbnail or a placeholder. Home also links to Downloaded when the server cannot be reached.
+
+The transfer screen shows bytes received even when Jellyfin does not supply the total size. A percentage and approximate time remaining appear when the total and measured rate support them. Waiting, paused, saving, and failed states are distinct; an unavailable processing estimate is shown honestly. Jellyfin device-session telemetry cannot reliably identify simultaneous download preparation, so Gus does not reuse another item's percentage.
+
+The native transfer session is designed to continue through normal backgrounding or locking. On iOS/iPadOS the background lifecycle bridge finalizes completed files without waiting for the Downloads screen. Do not force-quit Gus while downloading. OS scheduling and connectivity can affect completion time. Offline playback uses local resume checkpoints and synchronizes them later when the account/server is reachable. The October 2026 implementation still requires physical-device background and airplane-mode acceptance.
+
+## UI recovery update under validation
+
+The October 2026 update keeps navigation paths and search state when switching between tabs and the sidebar. On iPhone, more than five configured sections appear as four tabs plus an explicit More list; their configured order is preserved.
+
+Closing the music or audiobook player with Done keeps its queue playing. Use Now Playing to return to the same queue or pause it; Stop ends playback. Album playback uses the same queue. Signing out or switching accounts stops audio.
+
+Connection attempts and media preparation offer cancellation, failed requests offer retry, and long item descriptions have Show More. Restricted library/search pages can offer Continue Searching rather than declaring an empty result prematurely.
+
+These changes are under validation and depend on the installed release. See the app repository's `Documentation/Reviews/2026-10-10-ui-remediation/REPORT.md` for finding-by-finding evidence and remaining device/accessibility checks.

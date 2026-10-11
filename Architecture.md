@@ -72,7 +72,7 @@ On launch, `AppModel.restoreLastSession()` rebuilds an authenticated client from
 Platform navigation divergence is centralized in `Sources/Platform/RootContainer.swift`.
 
 - iPhone and tvOS use tab-style navigation; iPad, macOS, and visionOS use split navigation.
-- Users can customize which sections appear and their order via `NavigationPreferencesStore` (Settings).
+- Users can customize which category sections appear and their order via `NavigationPreferencesStore` (Settings). Individual server libraries stay under the Libraries section.
 - Item/library navigation uses typed routes registered once per `NavigationStack` root.
 - Fixed app destinations (`gus://home`, `gus://search`, `gus://settings`) flow through `AppRoute` + `AppNavigationModel` and are shared by URL opens, menu commands, and the tvOS Top Shelf.
 
@@ -116,14 +116,21 @@ The download stack uses:
 
 - `OfflineDownloadStore` for user-facing state (status/progress/resume, 20 GB soft cap, low-space guard).
 - `DownloadSessionCoordinator` for background `URLSession` transfers.
-- `DownloadSourceResolver` to choose AVPlayer-native originals or Jellyfin progressive MP4 transcodes.
+
+- `DownloadSourceResolver` to choose AVPlayer-native originals, MP4 remuxes when only the container is incompatible, or conversion of individual incompatible streams. Device-supported HEVC, source resolution, and surround audio are preserved when possible.
 - `FileManager` and `Codable` records under Application Support, scoped per server/user and excluded from backup.
+
+Completed transfers are moved out of URLSession's temporary location before the delegate callback returns, then saved to the account's download directory on the main actor. This preserves the file across the asynchronous handoff.
+
+Copied HEVC from Jellyfin is normalized from the incompatible `hev1` sample-entry tag to Apple's `hvc1` after validating the codec parameter sets. Video and audio data are preserved without re-encoding. Actual transfer bytes are reported even when Jellyfin omits the response length. Percentages and transfer ETAs require a reliable total; server preparation percentage is unavailable when telemetry cannot identify the exact download.
+
+On iOS/iPadOS a minimal native delegate acknowledges background URLSession events after ordered saving and metadata persistence. SwiftUI owns the screens. Account switching retains downloads; explicit sign-out/removal clears the affected account. The Downloaded library uses saved metadata and local artwork, and local playback checkpoints synchronize later without blocking the player. Physical-device acceptance is tracked separately from build success.
 
 Platform availability is routed through `Platform/DownloadsAvailability.swift` so feature views stay free of `#if`s.
 
 ## watchOS Companion
 
-`GusWatch` is a second application target (platform watchOS), embedded into the iOS app's `Watch/` directory and standalone-capable (`WKRunsIndependentlyOfCompanionApp`). It compiles the verified shared subset — `Models/`, `Providers/`, `Services/`, and the non-video `Stores/` (no `PlaybackStore`/`SyncPlayStore`) — plus the watch UI in `Sources/Watch`. Remote control rides `RemoteSessionsStore` + `SessionsSocket` (Jellyfin `Sessions` API); credentials hand off from the iPhone via `WatchSessionRelay` / `WatchCredentialReceiver`. See `Documentation/watchos-brief.md` and ADR 0010.
+`GusWatch` is a second application target (platform watchOS), embedded into the iOS app's `Watch/` directory and standalone-capable (`WKRunsIndependentlyOfCompanionApp`). It compiles the verified shared subset — `Models/`, `Providers/`, `Services/`, and the non-video `Stores/` (no `PlaybackStore`) — plus the watch UI in `Sources/Watch`. Remote control rides `RemoteSessionsStore` + `SessionsSocket` (Jellyfin `Sessions` API); credentials hand off from the iPhone via `WatchSessionRelay` / `WatchCredentialReceiver`. See `Documentation/watchos-brief.md` and ADR 0010.
 
 ## Diagnostics and Family Safety
 
