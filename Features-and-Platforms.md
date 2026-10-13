@@ -108,3 +108,7 @@ Closing the music or audiobook player with Done keeps its queue playing. Use Now
 Connection attempts and media preparation offer cancellation, failed requests offer retry, and long item descriptions have Show More. Restricted library/search pages can offer Continue Searching rather than declaring an empty result prematurely.
 
 These changes are under validation and depend on the installed release. See the app repository's `Documentation/Reviews/2026-10-10-ui-remediation/REPORT.md` for finding-by-finding evidence and remaining device/accessibility checks.
+
+## Unified Next Up feature branch
+
+[Next Up and Video Playlists](Next-Up-and-Playlists) documents recent-activity ordering, ordered Jellyfin playlists and private iCloud synchronization. Source implementation is under validation; signed iCloud and physical cross-device acceptance are not claimed.
