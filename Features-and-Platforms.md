@@ -52,7 +52,7 @@ A Playa Named Gus targets iOS, iPadOS, tvOS, visionOS, and macOS from a single S
 
 ### tvOS
 
-- Native focus-driven layout. [PR #28](https://github.com/eslutz/A-Playa-Named-Gus/pull/28) adds artwork card focus, a full-screen dark browsing canvas, readable system focus contrast, and TV-sized cast and About sections. The update is under PR validation; physical Apple TV acceptance and TestFlight availability remain pending.
+- Native focus-driven layout. [PR #28](https://github.com/eslutz/A-Playa-Named-Gus/pull/28) adds artwork card focus, a full-screen dark browsing canvas, readable system focus contrast, and TV-sized cast and About sections. Play has its own row; Next Up, Favorite, Watched/Unwatched, and Add to Playlist (movies and episodes) are exposed as second-row icons. More contains Start from Beginning. The update is under PR validation; physical Apple TV acceptance and TestFlight availability remain pending.
 - `AVPlayerViewController` playback surface.
 - Content-aware Top Shelf surfacing Continue Watching plus Home/Search/Settings routes.
 - Offline downloads are intentionally unavailable.
