@@ -88,3 +88,15 @@ A Playa Named Gus targets iOS, iPadOS, tvOS, visionOS, and macOS from a single S
 - MVC 3D decoding is unsupported because Apple platforms do not provide a usable decoder.
 - Offline subtitle sidecar downloads are not in the current download scope.
 - Additional media-server backends (e.g. Emby) are deliberately out of the 1.0 scope; the provider boundary keeps the path open.
+
+## October 16 TV refinements (under validation)
+
+The follow-up TV interface uses the same plus symbol for Add to Next Up and the list-with-plus symbol for Add to Playlist throughout Gus. Resume progress sits on the bottom of artwork; watched posters use a written Watched status. TV detail actions have visible labels. The sidebar header contains the current account and server avatar, with profile editing and saved-account switching. Library filters scroll with the library heading. Cast captions have inset, wrapping text, and About uses wide sections instead of narrow horizontal cards.
+
+On TV, open the account menu at the top of the expanded sidebar and choose **View and Edit Profile**. On iPhone, iPad, Mac, and Vision Pro, open **Settings → Account → View and Edit Profile**. Edit the username and preferred languages, then choose **Save Changes**. The editor confirms a successful server save.
+
+Profile editing loads the authenticated Jellyfin user and saves the username and preferred audio/subtitle languages back to the server, preserving unrelated configuration. Changing a username changes the Jellyfin sign-in name. The avatar is retrieved from Jellyfin; photo uploading is not part of this editor. Server permission or update errors remain visible, and account changes remain scoped to the active session. An unavailable avatar uses the fallback image without invalidating a successful save. Updated iPhone profile names are republished to the paired Watch; delivery depends on WatchConnectivity.
+
+Playback Details describes delivery, source video metadata, and tracks as readable information. Native AVKit audio/subtitle selectors are retained; a distinct Server Tracks menu appears only for choices that require Jellyfin. These changes are in PR #30 and still require signed distribution and physical-device acceptance. Mac visual verification remains incomplete; source builds and hosted Mac unit tests pass. The owner confirmed the earlier HEVC playback repair works on their TV.
+
+Hero download controls use the same sizing as neighboring actions on iPhone, iPad, Mac, and Vision Pro, including queued, active, paused, and completed states. tvOS does not support downloads.
