@@ -112,3 +112,7 @@ These changes are under validation and depend on the installed release. See the 
 ## Unified Next Up and Jellyfin lists feature branch
 
 [[Next Up, Jellyfin Playlists and Collections|Next-Up-and-Playlists]] documents recent-activity ordering, native Jellyfin playlists and Collection/BoxSet groups, account-scoped caches and durable offline server edits. Jellyfin owns list definitions, order and permissions; private iCloud synchronization carries supplemental Gus cursors, Next Up intent and activity. Previous Gus playlists support explicit import with originals preserved; duplicate-containing legacy lists are refused because Jellyfin 10.11.11 supports unique playlist items. Existing audio playlists use the audio player; ordered video autoplay requires an all-video playlist, and collections are not queues. Source implementation is under validation; signed iCloud provisioning and physical cross-device acceptance are not claimed.
+
+## Discover and requests
+
+[[Discover]] documents the optional Seerr integration currently in validation across the five main platforms, including first-use connect/hide and manager approvals. Watch remains unchanged.
