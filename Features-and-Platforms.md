@@ -2,6 +2,10 @@
 
 A Playa Named Gus targets iOS, iPadOS, tvOS, visionOS, and macOS from a single SwiftUI app target, plus a watchOS companion (`GusWatch`).
 
+## OS Compatibility
+
+The current source targets OS 26.0 or later on every platform and uses OS 27.x features when available. On tvOS 26, the account menu appears above the tabs; tvOS 27 places it in the tab sidebar header. On iOS 26.0, a bottom Now Playing return bar replaces the conditional tab accessory available from iOS 26.1. Vision stereo playback retains native rendering paths for both OS generations. See [Getting Started](Getting-Started) for build requirements; runtime and signed-release acceptance remain separate.
+
 ## Core Features
 
 | Area | Status |

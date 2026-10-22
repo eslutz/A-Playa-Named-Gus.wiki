@@ -9,7 +9,7 @@ This page is for contributors setting up A Playa Named Gus locally.
 - XcodeGen installed locally.
 - A Jellyfin server for manual smoke testing (or the bundled demo server — see below).
 
-Deployment targets: iOS 18.0, tvOS 18.0, visionOS 2.0, macOS 15.0, watchOS 11.0.
+Minimum deployment targets: iOS/iPadOS 26.0, tvOS 26.0, visionOS 26.0, macOS 26.0, and watchOS 26.0. Gus uses newer OS 27.x features when available, with compatible behavior on OS 26. Build success does not replace minimum-OS runtime or physical-device acceptance.
 
 Install XcodeGen once:
 
