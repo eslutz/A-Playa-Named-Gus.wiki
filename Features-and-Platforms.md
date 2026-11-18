@@ -158,7 +158,7 @@ Open **Settings → Account → View and Edit Profile** on iPhone, iPad, Mac and
 
 The editor updates your Jellyfin username, preferred audio and subtitle languages, profile picture and password. **Change Profile Picture** opens the system Photos picker on iPhone, iPad, Mac and Vision Pro. Apple TV lets you choose a photo accessible to your account in Jellyfin. To change your password, enter and confirm the new password. Renaming the user changes your Jellyfin sign-in name. Changing the password signs your other Jellyfin devices out.
 
-Enter your current Jellyfin password for every save. If your account has no password, set one in Jellyfin first. Choose **Save** on iPhone, iPad or Apple TV, or **Save Changes** on Mac or Vision Pro. If the server accepts only part of an edit or reports an uncertain result, use **Reload Profile** to check what was saved.
+Enter your current Jellyfin password to save. In builds that support passwordless profile editing, leave Current Password blank if your account has no password. Choose **Save** on iPhone, iPad or Apple TV, or **Save Changes** on Mac or Vision Pro. If the server accepts only part of an edit or reports an uncertain result, use **Reload Profile** to check what was saved.
 
 Playback Details describes delivery, source video metadata, and tracks as readable information. Native AVKit audio/subtitle selectors are retained; a distinct Server Tracks menu appears only for choices that require Jellyfin. These changes are in PR #30 and still require signed distribution and physical-device acceptance. Mac visual verification remains incomplete; source builds and hosted Mac unit tests pass. The owner confirmed the earlier HEVC playback repair works on their TV.
 
