@@ -19,6 +19,7 @@ A Playa Named Gus covers the full Jellyfin client flow and a broad feature set:
 - Connect to a Jellyfin server, including user-initiated local discovery.
 - Sign in with credentials or Quick Connect, with multi-server / multi-user switching.
 - Browse home sections, libraries, search results, item details, and series seasons/episodes.
+- In builds with [[Discover]], connect an optional Seerr account to browse its catalog, request movies or seasons, track your requests, and review pending requests with management permission. The expanded integration is under validation on the five main platforms; Watch has no Discover destination.
 - Play video through AVKit with direct play at original quality where the device's hardware supports it (HEVC/HDR/surround preserved), Now Playing metadata, chapters, track selection, episode auto-play, a streaming-quality setting, and AirPlay/PiP surfaces where supported.
 - Play music and audiobooks through a dedicated audio engine (queue, shuffle/repeat, playback speed, chapters).
 - Browse photo libraries, Live TV / DVR, and book libraries (in-app EPUB reading on iOS/iPadOS).
@@ -36,6 +37,7 @@ Community questions, ideas, and feedback live in [GitHub Discussions](https://gi
 
 - [[Getting Started|Getting-Started]]
 - [[Features and Platforms|Features-and-Platforms]]
+- [[Discover and Seerr requests|Discover]]
 - [[Architecture|Architecture]]
 - [[Roadmap|Roadmap]]
 - [[Testing and Verification|Testing-and-Verification]]
@@ -56,3 +58,5 @@ The source repository remains the authority for implementation details:
 - [[Release and TestFlight|Release-and-TestFlight]]
 
 - [[Release validation plan|Release-Validation-Plan]]
+
+- [Jellyfin Collections](Collections) — Movies discovery, membership, browsing and online management.

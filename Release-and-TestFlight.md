@@ -1,5 +1,15 @@
 # Release and TestFlight
 
+## Current release workflow
+
+All five required GitHub PR checks must pass for the release inputs, including native Apple Silicon macOS build and unit tests with an explicit arm64 destination. All simulator builds and tests run locally. The manual, main-only Gus Internal TestFlight workflow performs four internal-only device archives and four distributions to Gus Internal; it does not repeat the native Mac tests. The duplicate Cloud test action emitted an ambiguous-destination warning and was removed without adding a waiver. Keep the global architecture override and strict archive warning/signing gates.
+
+Watch is embedded in iOS and Top Shelf in tvOS. Verify processing and actual group availability separately from archives. Physical-device testing and local native Mac runtime remain excluded from the current validation scope; TestFlight availability does not establish installation acceptance. Historical outcomes below retain their original scope.
+
+## Build 23 recovery
+
+Build 23 failed before tests ran because the architecture preflight required repository files during Cloud's `test-without-building` phase. [PR #29](https://github.com/eslutz/A-Playa-Named-Gus/pull/29) scopes that check to compilation; ARM-only builds and archives remain enforced. PR #29 merged as `6fd4a86` after all 13 required checks passed, with no review findings. Build 24 completed all 12 test, archive, and internal TestFlight actions successfully. Its 18 raw log bundles contain zero Intel build actions but two multiple-matching-destination warnings in Mac and visionOS test execution, so strict warning-free acceptance remains open.
+
 Gus uses GitHub Actions for source checks and Xcode Cloud for signed archives and
 TestFlight distribution. The initial marketing version is **1.0.0**. The build number
 is a separate integer; Xcode Cloud assigns build numbers for its runs.
@@ -12,17 +22,21 @@ inventory changes and run `python3 Scripts/check-cloud-project.py` before commit
 The check tolerates Xcode's informational scheme rewrites but compares target IDs,
 actions, configurations, and dependency pins. Cloud does not regenerate the project.
 
-`ci_scripts/ci_post_clone.sh` handles Apple's working directory, verifies Team ID
-`QS3GC3CT43`, and writes an automatic-signing `Config/Local.xcconfig`. Six isolated
-bootstrap tests cover the Cloud directory, explicit repository path, wrong team,
-missing project/lockfile, and local generation. No signing secrets belong in GitHub CI.
+`ci_scripts/ci_post_clone.sh` handles Apple's working directory and accepts only the
+verified Cloud account UUID or Developer Team ID. It always writes signing Team ID
+`QS3GC3CT43` into the automatic-signing `Config/Local.xcconfig`; the account UUID never
+becomes a signing Team ID. All **9/9** isolated bootstrap tests pass, covering both
+accepted identifiers, missing/wrong identifiers before any signing write, required
+project/pins, repository paths, and local generation. No signing secrets belong in GitHub CI.
 
-The current candidate includes existing offline/download work and the UI remediation.
+The October candidate included offline/download work and UI remediation.
 Publish a coherent reviewed candidate, including its added source files, project and
 lockfile; committing the generated project alone can leave Cloud references unresolved.
-Local preparation does not establish a live Cloud workflow or a TestFlight build.
+The reviewed app repairs, shared project/pins and bootstrap repair are published to `origin/main`. Initial Cloud onboarding and the manual-only validation workflow are verified. Cloud Build 2 passed all four required iOS/macOS/tvOS/visionOS BUILD actions at code commit `084a470683a78256e939bd63b416bc2fb0150bb2`, with all 16 pinned repositories resolved. Later documentation, CI configuration, and test-isolation changes retain that app-source build provenance. Signed Release archive validation, upload and TestFlight acceptance remain separate gates.
 
-## Install the API key when available
+The required GitHub pipeline passed **13/13 jobs** in [run 38192282611](https://github.com/eslutz/A-Playa-Named-Gus/actions/runs/38192282611) at exact commit `edd06e6636cd32b877622dbcb4ccb34524a1b3c1`: six builds, five unit lanes, lint and docs. Each lane passed 288 Swift Testing cases in 49 suites and three separate XCTest measurements; all strengthened native audio completion/replay and deletion/no-stream cases passed with the one-second 48 kHz PCM fixture and unchanged eight-second limit. Earlier short-fixture failure causes remain unproven and no production workaround was added. This accepts source CI for that preceding candidate, not signed archive or distribution acceptance. Current GUS-UI-040 source `64505d9dfd337c90f390c7c66503912eac252d3f` changes hero/About fallback symbols and hides decorative artwork from accessibility. Cloud Build 3 passed all four BUILD actions, with zero errors and seven warnings unchanged from Build 2; 16 pins are unchanged, without a fresh-fetch claim for Build 3. [GitHub run 38194318738, attempt 1](https://github.com/eslutz/A-Playa-Named-Gus/actions/runs/38194318738/attempts/1) passed 12/13 jobs, with one iPad native first-completion issue. Its unchanged-source targeted retry passed in [attempt 2](https://github.com/eslutz/A-Playa-Named-Gus/actions/runs/38194318738/attempts/2), accepting **13/13 current checks**: iPad alone reran and the other 12 successes were carried forward. Each accepted unit lane passed 288 Swift Testing cases in 49 suites plus three distinct XCTest performance measurements and both actual native audio cases. iPad replay/deletion passed in 5.097/1.278 seconds. The first failure’s cause remains unresolved; subsequent acceptance does not establish a reliable fixture or platform-only fix. Current Cloud, first-attempt failure, retry summary, accepted lane counts, and native-case evidence are under `Documentation/AppStore/cloud-onboarding-evidence/run-3/` and `github-ci/run-38194318738-*` in the app repository. Build 2 remains historical source/package-resolution proof; sampled Duo runtime acceptance predates UI040. Internal-only TestFlight is authorized and its source-pipeline prerequisite is met. Cloud Build 4 failed iOS export and Mac App Store Connect preparation; tvOS/visionOS internal-only `1.0.0 (4)` uploads are valid/ready, but all distribution post-actions were skipped, `Gus Internal` has zero builds, and its selected tester remains `NOT_INVITED`. Release/account-access/install acceptance is unmet; the generic errors do not establish their cause. See the app release report at `Documentation/AppStore/internal-testflight-release.md` and final API proof at `cloud-onboarding-evidence/internal-testflight/run-4-summary.json`. Manual VoiceOver/current physical/full Mac/minimum-OS acceptance remains pending.
+
+## API-key setup and recovery
 
 1. In App Store Connect, an Account Holder enables API access when necessary. An Account
    Holder or Admin creates a **Team API key** with the App Manager role. Team keys are
@@ -112,3 +126,11 @@ TestFlight app on actual supported devices before claiming release acceptance.
 - [Custom Cloud scripts](https://developer.apple.com/documentation/xcode/writing-custom-build-scripts)
 - [Starting Cloud build runs](https://developer.apple.com/documentation/appstoreconnectapi/post-v1-cibuildruns)
 - [Cloud build numbers](https://developer.apple.com/documentation/xcode/setting-the-next-build-number-for-xcode-cloud-builds/)
+
+### Account API access verified — October 11, 2026
+
+The team API key is installed outside the repositories in `~/.appstoreconnect/private_keys/`, with shared configuration in `~/.appstoreconnect/config.env`. Account-wide app listing succeeds for five apps; Gus inspection also succeeds. Use `swift Scripts/app-store-connect.swift apps` to list all accessible apps. The key retains its account-wide App Manager permissions. The helper currently performs read-only inspection. Gus has an App Store Connect record and a persisted Cloud product. Distribution acceptance remains separate work.
+
+October 11 Cloud onboarding is now complete. Both interactive accounts are signed in. A temporary local package-free project bypassed Xcode 27’s public-package connection blocker; the original package graph remains intact. Authenticated API reads confirm the Gus product and Gus Multiplatform Validation workflow. The workflow permits manual branch starts only, with four BUILD actions, Xcode 27.1 RC, and its compatible macOS Golden Gate 27.2 beta 2 host; no distribution post-action was configured.
+
+The initial blocker incorrectly requested upstream organization installation for public packages, contrary to [Apple’s dependency guidance](https://developer.apple.com/documentation/xcode/making-dependencies-available-to-xcode-cloud). The app repairs, shared snapshot/pins, and corrected bootstrap are now published to GitHub main. Cloud Build 1 then failed its post-clone identity guard because the runtime reported the verified Cloud account UUID instead of the 10-character Developer Team ID. The repaired bootstrap accepts either known identifier and always signs with `QS3GC3CT43`; Build 2 completed successfully across all four required BUILD actions. Separately, the focused playback run passed 23/23, and native-sheet EPUB chapter selection, portrait/landscape paging, and return acceptance passed 1/1 on the isolated iOS simulator. Readium’s directional navigation adapter remains bound to the reader; these results do not claim hardware-key input or new physical-phone acceptance. A sampled native Duo audio flow retained the same title and playback controls through closed → open → partially open → closed, followed by Pause/resume/Stop, with intentional Repeat One wraps. Broader Duo video/navigation/sheet transitions, exact minimum-OS execution, manual VoiceOver, full Mac window/keyboard checks, signed Release archive validation, upload and TestFlight acceptance remain open; the sampled captures do not measure audible gaps or black-frame duration. Diagnostic report: `Gus/Documentation/AppStore/xcode-cloud-dependency-onboarding.md`.

@@ -4,12 +4,12 @@ This page is for contributors setting up A Playa Named Gus locally.
 
 ## Requirements
 
-- macOS with a modern Xcode install (Xcode 27.0 baseline) that supports the iOS, tvOS, visionOS, macOS, and watchOS SDKs.
+- macOS with a modern Xcode install (Xcode 27.1 or newer) that supports the iOS, tvOS, visionOS, macOS, and watchOS SDKs.
 - Xcode command line tools selected with `xcode-select`.
 - XcodeGen installed locally.
 - A Jellyfin server for manual smoke testing (or the bundled demo server — see below).
 
-Deployment targets: iOS 18.0, tvOS 18.0, visionOS 2.0, macOS 15.0, watchOS 11.0.
+Minimum deployment targets: iOS/iPadOS 26.0, tvOS 26.0, visionOS 26.0, macOS 26.0, and watchOS 26.0. Gus uses newer OS 27.x features when available, with compatible behavior on OS 26. Build success does not replace minimum-OS runtime or physical-device acceptance.
 
 Install XcodeGen once:
 
@@ -125,3 +125,9 @@ When locating a built `.app`, scope `find` to the correct product directory such
 - [[Testing and Verification|Testing-and-Verification]]
 - [`AGENTS.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/AGENTS.md)
 - [`Documentation/ROADMAP.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/Documentation/ROADMAP.md)
+
+## iPhone redesign candidate
+
+The current iPhone candidate uses Home, Movies and Series as the default content tabs when those categories are available, with More for the remaining destinations and a separate Search control for the Jellyfin library. Existing account-specific navigation preferences keep their first three visible sections. Settings → Navigation still controls visibility and ordering.
+
+On compact iPhone, Libraries opens as a native list with a grid toggle, and media libraries offer grid/list switching. Music separates albums and artists; playlists remain in Playlists. The sign-in screen places Quick Connect and public profiles under More sign-in options. The audio player exposes its current queue and the system volume control. These changes are under validation; availability depends on the installed build.

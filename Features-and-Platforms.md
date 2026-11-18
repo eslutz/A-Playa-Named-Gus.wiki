@@ -2,6 +2,12 @@
 
 A Playa Named Gus targets iOS, iPadOS, tvOS, visionOS, and macOS from a single SwiftUI app target, plus a watchOS companion (`GusWatch`).
 
+In builds with the book detail update, **Books and Audiobooks** are separate navigation destinations on iPhone, iPad, Mac, Apple TV, and Vision Pro. Both can draw from the same Jellyfin library. Details show the synopsis, genres and contributor roles supplied by Jellyfin. Started titles show reading or listening progress below the primary action when that action is available.
+
+## OS Compatibility
+
+The current source targets OS 26.0 or later on every platform and uses OS 27.x features when available. On tvOS 26, the account menu appears above the tabs; tvOS 27 places it in the tab sidebar header. On iOS 26.0, a bottom Now Playing return bar replaces the conditional tab accessory available from iOS 26.1. Vision stereo playback retains native rendering paths for both OS generations. See [Getting Started](Getting-Started) for build requirements; runtime and signed-release acceptance remain separate.
+
 ## Core Features
 
 | Area | Status |
@@ -14,9 +20,11 @@ A Playa Named Gus targets iOS, iPadOS, tvOS, visionOS, and macOS from a single S
 | Home sections | Implemented |
 | Library browsing with pagination | Implemented |
 | Global search | Implemented |
+| Optional Seerr Discover | Core integration under validation on iPhone, iPad, Mac, Apple TV, and Vision Pro; catalog browsing/search, title/person/season details, movie/season requests, own history/cancellation, and permission-gated manager review. See [[Discover]]. |
+| Seerr preferences and issues | Candidate native catalog/email-event preferences, own issue history/reporting/comments and permitted resolve/reopen, plus permission-gated blocklist controls; see [[Discover]] for scope and removal effects. |
 | Item detail metadata | Implemented |
 | Series, seasons, episodes | Implemented |
-| AVKit video playback | Implemented (direct play at original quality where hardware supports it; HEVC-preferred HLS fallback) |
+| AVKit video playback | Implemented (direct play at original quality for compatible files; `hev1` HEVC MP4 files use a lossless server remux into Apple-compatible HLS; HEVC-preferred transcoding when needed) |
 | Playback progress reporting | Implemented (pause/resume report immediately) |
 | Audio and subtitle track selection | Implemented (instant in-place switching on direct-played files) |
 | Streaming quality and auto-play settings | Implemented (Settings → Playback) |
@@ -38,6 +46,28 @@ A Playa Named Gus targets iOS, iPadOS, tvOS, visionOS, and macOS from a single S
 | visionOS Gus Cinema | Implemented |
 | visionOS spatial/stereo playback | Implemented with direct-play requirements and graceful fallback |
 
+## Refinement candidate
+
+The [app-wide refinement guide](App-Wide-Refinement) covers account recovery,
+retained-content refresh, complete browsing, alternate versions, opt-in track
+preferences, native preview limits, reader content recovery, Live TV delivery
+compatibility and removal of retired saved-data formats.
+These changes require final-revision validation and release acceptance. Version
+changes ask for Start Over or explicit timestamp reuse, reject timestamps at or beyond
+the selected version's known length, and resume from new progress after playback.
+Canceled preparation preserves the pending start choice. Track remembering is opt-in
+for each device/account, including Watch Settings, and same-series only. Native actions separate accepted,
+confirmed and uncertain outcomes, including collection readback before another edit.
+Current-format download metadata errors preserve the files and expose retry rather
+than an empty library.
+
+Artwork uses native AsyncImage. OS 26 keeps system-owned image transport behavior;
+OS 27 uses a connection-owned memory cache canceled and cleared on retirement.
+Compatible HLS I-frame renditions are preserved for previews where native AVKit
+exposes them; thumbnail UI depends on the platform. The observed iPhone simulator
+run verifies seeking, not thumbnail display. Apple TV chapter artwork is separate;
+stock Jellyfin JPEG trickplay does not add thumbnails to AVKit's scrubber.
+
 ## Platform Notes
 
 ### iOS and iPadOS
@@ -46,13 +76,13 @@ A Playa Named Gus targets iOS, iPadOS, tvOS, visionOS, and macOS from a single S
 - Background-capable downloads.
 - AVKit playback, PiP/AirPlay surfaces, and Now Playing integration where supported.
 - In-app EPUB reading via Readium (iOS/iPadOS only).
-- CarPlay audio templates (inert until the `carplay-audio` entitlement is granted).
+- CarPlay audio templates (inert until the `carplay-audio` entitlement is granted). The refinement candidate offers native version/audio choices for eligible items and keeps direct playback for single-choice items.
 - Handoff, Core Spotlight, and Siri/App Intents integration.
 - Dynamic Type and VoiceOver are part of the acceptance bar.
 
 ### tvOS
 
-- Native focus-driven layout.
+- Native focus-driven layout. [PR #28](https://github.com/eslutz/A-Playa-Named-Gus/pull/28) adds artwork card focus, a full-screen appearance-aware browsing canvas, readable system focus contrast, and TV-sized cast and About sections. Play has its own row; Next Up, Favorite, Watched/Unwatched, and Add to Playlist (movies and episodes) are exposed as second-row icons. More contains Start from Beginning. Light, Dark, and System apply to Settings and browsing; dark contrast is scoped to controls over the detail artwork. Physical Apple TV acceptance and TestFlight availability remain pending.
 - `AVPlayerViewController` playback surface.
 - SharePlay can join and coordinate incoming sessions; Apple does not expose the native SharePlay sharing controller on tvOS.
 - Content-aware Top Shelf surfacing Continue Watching plus Home/Search/Settings routes.
@@ -60,7 +90,7 @@ A Playa Named Gus targets iOS, iPadOS, tvOS, visionOS, and macOS from a single S
 
 ### visionOS
 
-- Split navigation and glass presentation surfaces.
+- Native sidebar-adaptable tabs and glass presentation surfaces. Up to eight configured sections appear directly; larger configurations show the first seven in order plus More. Section navigation history is preserved.
 - Gus Cinema immersive space.
 - MV-HEVC spatial playback through AVKit direct play.
 - SBS/TAB frame-packed playback through the RealityKit stereo screen.
@@ -82,6 +112,7 @@ A Playa Named Gus targets iOS, iPadOS, tvOS, visionOS, and macOS from a single S
 - Quick resume to a chosen client, lightweight per-library browse.
 - On-watch audio through the shared audio engine, with offline audio downloads under a watch-specific budget.
 - Constrained on-watch video, standalone Quick Connect sign-in, and WatchConnectivity credential hand-off from the iPhone.
+- In the refinement candidate, unavailable track choices show a notice. Prepared audio keeps track details visible during later loading or failure with unavailable transport disabled; loading video offers Cancel.
 
 ## Unsupported or Deferred
 
@@ -94,6 +125,8 @@ A Playa Named Gus targets iOS, iPadOS, tvOS, visionOS, and macOS from a single S
 ## Downloaded media and transfer feedback
 
 The Downloaded tab/sidebar is the local library for completed media on the current device and account. Search/filter locally, browse shows by season, and start a movie, episode, audio item, or supported book directly. Manage Downloads opens transfer controls and storage information. Missing or incomplete files are not offered as playable; artwork uses a saved thumbnail or a placeholder. Home also links to Downloaded when the server cannot be reached.
+
+In **Settings → Downloads**, choose **Select** and tap the downloads you want to remove, or choose **Select All**. The trash action appears when you select a download. Confirm to remove those copies from this device. If Gus reports that the account has reached its download storage limit, remove a download to make room before starting another.
 
 The transfer screen shows bytes received even when Jellyfin does not supply the total size. A percentage and approximate time remaining appear when the total and measured rate support them. Waiting, paused, saving, and failed states are distinct; an unavailable processing estimate is shown honestly. Jellyfin device-session telemetry cannot reliably identify simultaneous download preparation, so Gus does not reuse another item's percentage.
 
@@ -109,10 +142,36 @@ Connection attempts and media preparation offer cancellation, failed requests of
 
 These changes are under validation and depend on the installed release. See the app repository's `Documentation/Reviews/2026-10-10-ui-remediation/REPORT.md` for finding-by-finding evidence and remaining device/accessibility checks.
 
+## Saved item recovery
+
+See [Missing artwork and unavailable saved items](Stale-Media-References) for reference refresh, replacement selection, downloaded-file preservation, and progress-transfer confirmation.
+
 ## Unified Next Up and Jellyfin lists feature branch
 
-[[Next Up, Jellyfin Playlists and Collections|Next-Up-and-Playlists]] documents recent-activity ordering, native Jellyfin playlists and Collection/BoxSet groups, account-scoped caches and durable offline server edits. Jellyfin owns list definitions, order and permissions; private iCloud synchronization carries supplemental Gus cursors, Next Up intent and activity. Previous Gus playlists support explicit import with originals preserved; duplicate-containing legacy lists are refused because Jellyfin 10.11.11 supports unique playlist items. Existing audio playlists use the audio player; ordered video autoplay requires an all-video playlist, and collections are not queues. Source implementation is under validation; signed iCloud provisioning and physical cross-device acceptance are not claimed.
+[[Next Up, Jellyfin Playlists and Collections|Next-Up-and-Playlists]] documents recent-activity ordering, native Jellyfin playlists and Collection/BoxSet groups, account-scoped caches and durable offline server edits. Jellyfin owns list definitions, order and permissions; private iCloud synchronization carries supplemental Gus cursors, Next Up intent and activity. The refinement candidate removes retired Gus-only playlist imports and old queue readers without importing that retired data. Current Jellyfin lists, offline drafts and supplemental playback state remain supported; Jellyfin 10.11.11 supports unique playlist items. Existing audio playlists use the audio player; ordered video autoplay requires an all-video playlist, and collections are not queues. Source implementation is under validation; signed iCloud provisioning and physical cross-device acceptance are not claimed.
+
+## October 16 TV refinements (under validation)
+
+The follow-up TV interface uses the same plus symbol for Add to Next Up and the list-with-plus symbol for Add to Playlist throughout Gus. Resume progress sits on the bottom of artwork; watched posters use a written Watched status. TV detail actions have visible labels. The sidebar header contains the current account and server avatar, with profile editing and saved-account switching. Library filters scroll with the library heading. Cast captions have inset, wrapping text, and About uses wide sections instead of narrow horizontal cards.
+
+Open **Settings → Account → View and Edit Profile** on iPhone, iPad, Mac and Vision Pro. On Apple TV, use the account menu at the top of the expanded sidebar on tvOS 27, or Settings on tvOS 26. The Watch companion receives profile name updates from the paired iPhone when WatchConnectivity is available.
+
+The editor updates your Jellyfin username, preferred audio and subtitle languages, profile picture and password. **Change Profile Picture** opens the system Photos picker on iPhone, iPad, Mac and Vision Pro. Apple TV lets you choose a photo accessible to your account in Jellyfin. To change your password, enter and confirm the new password. Renaming the user changes your Jellyfin sign-in name. Changing the password signs your other Jellyfin devices out.
+
+Enter your current Jellyfin password for every save. If your account has no password, set one in Jellyfin first. Choose **Save** on iPhone, iPad or Apple TV, or **Save Changes** on Mac or Vision Pro. If the server accepts only part of an edit or reports an uncertain result, use **Reload Profile** to check what was saved.
+
+Playback Details describes delivery, source video metadata, and tracks as readable information. Native AVKit audio/subtitle selectors are retained; a distinct Server Tracks menu appears only for choices that require Jellyfin. These changes are in PR #30 and still require signed distribution and physical-device acceptance. Mac visual verification remains incomplete; source builds and hosted Mac unit tests pass. The owner confirmed the earlier HEVC playback repair works on their TV.
+
+Hero download controls use the same sizing as neighboring actions on iPhone, iPad, Mac, and Vision Pro, including queued, active, paused, and completed states. tvOS does not support downloads.
 
 ## Discover and requests
 
-[[Discover]] documents the optional Seerr integration currently in validation across the five main platforms, including first-use connect/hide and manager approvals. Watch remains unchanged.
+[[Discover]] documents the optional Seerr 3.x integration under validation across the five main platforms: account-scoped setup, catalog shelves and paging, movie/show/person search, title/person/season details, request review and quota eligibility, own history and cancellation, and manager approval or decline. Connections and session cookies stay on each device; passwords are not saved by Gus. Watch has no Discover destination. Implementation and release acceptance are tracked separately.
+
+## iOS appearance and browsing
+
+Settings → Appearance keeps light/dark appearance separate from Theme. Theme offers Gus Default, Apple Default, or an opaque custom accent selected with the system color picker. The choice stays on this device across accounts and relaunches; other platforms retain Gus colors. Custom control tints adjust for readable contrast, while semantic status colors remain unchanged.
+
+Home combines Recently Added shelves by media type across accessible libraries. All Next Up supports list and grid layouts. Library toolbars retain separate layout and filter controls; the filter uses the native decreasing-lines symbol. Closing Now Playing leaves prepared audio running in the mini-player. Read-only sheets use leading Close; editors use trailing Done or Save.
+
+On portrait iPhone, the audio player places Queue and AirPlay alongside the lower playback controls. Narrow layouts can wrap the control row, and larger content remains scrollable.

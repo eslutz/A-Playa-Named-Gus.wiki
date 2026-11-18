@@ -6,6 +6,10 @@ A Playa Named Gus is one multiplatform SwiftUI app target with five supported de
 
 The core engineering rule is: use Apple/system frameworks before writing custom code or adding dependencies. The only runtime dependencies are `jellyfin-sdk-swift` and — on iOS/iPadOS only — the Readium toolkit for in-app EPUB reading (ADR 0009). XcodeGen is a build-time tool, not a shipped dependency.
 
+The EPUB chapter browser uses a native sheet/list with recursive disclosure groups. Group expansion and parent-link navigation are separate. The reader retains and binds Readium’s `DirectionalNavigationAdapter` for supported reader input; this is separate from the removed legacy HTTP-server adapter. The isolated iOS simulator acceptance passed chapter selection, portrait/landscape reading, actual forward/backward paging, and return to book details. Hardware-key input and completion cleanup while opening Chapters at the final page remain source-reviewed rather than runtime-tested.
+
+Readium 3.9 EPUB resources use WebKit `WKURLSchemeHandler`. Gus does not link the legacy GCDWebServer adapter. Its package manifest still resolves optional GCDWebServer and SQLite repositories; a resolved repository is not evidence that its code is built into Gus. Readium's development branch removes those adapters, CryptoSwift, and DifferenceKit, but the latest stable release checked on October 11 (3.11.0) still includes them. Keep the released toolkit until that cleanup ships and passes Gus's reader regressions; do not adopt an unreleased branch or maintain a fork just to reduce the package list. Zip remains an upstream cleanup candidate.
+
 | Concern | Project choice |
 |---|---|
 | Navigation | `NavigationStack`, `NavigationSplitView`, `TabView` |
@@ -23,6 +27,30 @@ The core engineering rule is: use Apple/system frameworks before writing custom 
 | Strings | String Catalog |
 | Immersive visionOS UI | RealityKit and `ImmersiveSpace` |
 | EPUB rendering (iOS/iPadOS) | Readium toolkit (ADR 0009 dependency exception) |
+
+## Cloud build reproducibility
+
+Xcode Cloud builds the checked-in generated project and its 16 pinned repositories;
+`project.yml` remains the local generation authority. The bootstrap accepts only the
+verified account UUID or Developer Team ID, then always configures signing with
+`QS3GC3CT43`. All 9/9 bootstrap checks pass. Build 1 stopped at the identity guard;
+repaired Build 2 resolved all 16 repositories and passed all four required
+**iOS/macOS/tvOS/visionOS BUILD actions** for code commit `084a470`. Historical Cloud Build 3
+passed all four BUILD actions for GUS-UI-040 source `64505d9dfd337c90f390c7c66503912eac252d3f`, with 16 unchanged
+pins, zero errors and seven warnings unchanged from Build 2. No Build 3 package-fetch
+log was exported; Build 2 retains its recorded resolution proof. The corresponding GitHub CI
+attempt 1 passed 12/13 jobs with an iPad native first-completion expectation failure.
+[Attempt 2](https://github.com/eslutz/A-Playa-Named-Gus/actions/runs/38194318738/attempts/2)
+accepted all **13/13 checks** after an unchanged-source iPad-only retry; the other
+12 successes were carried forward. Each accepted unit lane passed 288 Swift Testing
+cases/49 suites plus three distinct XCTest measurements and both native audio cases.
+The initial failure’s cause remains unresolved; no reliable fix is claimed. Sampled Duo runtime proof predates
+the glyph/accessibility edit. Subsequent internal Cloud Build 4 failed iOS export
+and Mac App Store Connect preparation; tvOS/visionOS uploads are valid/ready but
+all distribution post-actions were skipped and the internal group has no builds.
+Release/access/install acceptance remains unmet; the generic errors do not identify
+a cause. See [[Release and TestFlight|Release-and-TestFlight]] and the app report
+`Documentation/AppStore/internal-testflight-release.md`.
 
 ## Source Layout
 
@@ -78,6 +106,21 @@ Platform navigation divergence is centralized in `Sources/Platform/RootContainer
 
 ## System Integration
 
+The proposed [iPad implementation](https://github.com/eslutz/A-Playa-Named-Gus/pull/41)
+adds a dedicated global Search sidebar destination and places sidebar visibility at
+the sidebar's trailing edge. Ordinary iPad content links push into the selected
+section; Photos, Reader and Now Playing fill the app window. Request confirmation
+opens My Requests in the main content stack. Focused profile/request editors,
+chapters and queues retain native sheets. Session-owned paths, search, per-library
+display choices, profile presentation and players survive adaptive layout replacement. These are implementation decisions;
+the PR and external comparison checklist track acceptance separately. Client/service
+limits are documented in `Documentation/ipad-capabilities.md` in the app repository.
+
+The iPad connection flow uses the same onboarding identity as iPhone, with an
+introduction and credentials side by side in wide windows and stacked for narrow
+windows or accessibility text. Seerr connection remains a focused setup sheet;
+its iPad fields and action sizing follow the same reviewed design language.
+
 Content deep links are the shared entry point for system integration (`Models/ContentLink.swift`, `Platform/ContentLinkHandler.swift`): `gus://item/<id>` and `gus://play/<id>` ride `AppNavigationModel` via a consume-once pending-link request, resolve through the session's provider, and present the detail sheet or player.
 
 - **Handoff** — `Platform/UserActivities.swift` publishes `NSUserActivity` from detail/player surfaces using item ids only, never tokens.
@@ -114,7 +157,7 @@ Downloads are available on iOS, iPadOS, macOS, and visionOS. tvOS is excluded be
 
 The download stack uses:
 
-- `OfflineDownloadStore` for user-facing state (status/progress/resume, 20 GB soft cap, low-space guard).
+- `OfflineDownloadStore` tracks transfer status, progress and resume data. It checks device capacity before starting or resuming transfers, accounting for known download sizes and the bytes still needed by active transfers across accounts. Apple Watch also retains a 2 GiB per-account budget.
 - `DownloadSessionCoordinator` for background `URLSession` transfers.
 
 - `DownloadSourceResolver` to choose AVPlayer-native originals, MP4 remuxes when only the container is incompatible, or conversion of individual incompatible streams. Device-supported HEVC, source resolution, and surround audio are preserved when possible.
@@ -125,6 +168,12 @@ Completed transfers are moved out of URLSession's temporary location before the 
 Copied HEVC from Jellyfin is normalized from the incompatible `hev1` sample-entry tag to Apple's `hvc1` after validating the codec parameter sets. Video and audio data are preserved without re-encoding. Actual transfer bytes are reported even when Jellyfin omits the response length. Percentages and transfer ETAs require a reliable total; server preparation percentage is unavailable when telemetry cannot identify the exact download.
 
 On iOS/iPadOS a minimal native delegate acknowledges background URLSession events after ordered saving and metadata persistence. SwiftUI owns the screens. Account switching retains downloads; explicit sign-out/removal clears the affected account. The Downloaded library uses saved metadata and local artwork, and local playback checkpoints synchronize later without blocking the player. Physical-device acceptance is tracked separately from build success.
+
+Downloaded artwork is stored beside each account’s media and displayed from local files. Missing or invalid thumbnails are retried when Gus becomes active with that account online; unavailable server images retain a placeholder. No media redownload is required.
+
+In **Settings → Downloads**, choose **Select**, then choose rows or **Select All**. The delete action appears once a row is selected and asks for confirmation. You can also delete a single download from its row. Deletion affects only the current server and user on this device. Active transfers retain Pause/Resume controls. In the Downloaded tab, a partial swipe reveals Delete and a full swipe deletes immediately.
+
+Delete After Finishing defaults off. When enabled, natural video/audio completion removes the saved file and artwork without a prompt. Pausing, closing early, skipping to another track, and old server played flags do not trigger it. Repeat audio retains its files until playback stops. PDF/EPUB cleanup occurs when closing Gus’s reader at the final page/end of the final resource. Gus cannot observe completion in an external reader. Progress metadata is retained for later synchronization.
 
 Platform availability is routed through `Platform/DownloadsAvailability.swift` so feature views stay free of `#if`s.
 
@@ -151,3 +200,13 @@ Accepted ADRs live in `Documentation/adr/`:
 - 0008 — Media provider boundary.
 - 0009 — Readium EPUB reader (dependency exception).
 - 0010 — watchOS companion.
+
+Detail hero artwork fills the available pane width, including horizontal safe-area gutters in landscape. Foreground actions and text remain safe-area protected and width bounded; the lower metadata sections retain the reading-width cap.
+
+The detail hero’s primary Play button is capped at the lesser of 320 points and the secondary-action row maximum and shrinks for narrower containers. It retains native large control sizing and content-driven height; width follows the available pane rather than device orientation. Watch uses its own native list and compact transport controls.
+
+Hero secondary actions use native capsule borders and a compact left-aligned group, capped at 280 points on Mac, 320 on iPhone/iPad, 360 on Vision Pro, and 440 on Apple TV. The row shrinks in narrower panes, and individual controls retain native sizing with at least a 44-point interaction height.
+
+### Short-window search placement
+
+On iOS 26+, compact-height search surfaces use the native search item in the top toolbar to avoid covering media captions. Regular-height and older systems retain automatic native placement. Placement responds to the view size class rather than device names or screen dimensions. Detail/audio dismissal and Stop actions carry both titles and symbols, allowing native toolbar adaptation. The iOS 27.1 implementation uses native ArrangementView split layout when the audio surface intersects a division reserved region. Playback and scrubbing remain outside the adaptive layout. Older systems retain the continuous layout. Closed, open and partially folded simulator checks passed; live transition acceptance remains tracked in the app repair report.
