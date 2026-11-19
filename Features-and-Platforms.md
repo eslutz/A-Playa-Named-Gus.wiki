@@ -2,7 +2,7 @@
 
 A Playa Named Gus targets iOS, iPadOS, tvOS, visionOS, and macOS from a single SwiftUI app target, plus a watchOS companion (`GusWatch`).
 
-In builds with the book detail update, **Books and Audiobooks** are separate navigation destinations on iPhone, iPad, Mac, Apple TV, and Vision Pro. Both can draw from the same Jellyfin library. Details show the synopsis, genres and contributor roles supplied by Jellyfin. Started titles show reading or listening progress below the primary action when that action is available.
+In builds with the book detail update, **Books and Audiobooks** are separate navigation destinations on iPhone, iPad, Mac, Apple TV, and Vision Pro. Both can draw from the same Jellyfin library. In the updated detail screens, the Books grid and list show the authors credited across accessible volumes alongside the book count. Audiobook details show author and narrator credits separately. Choose **Show More** when a synopsis is clipped. On iPhone, iPad, Mac and Vision Pro, **More → Share** opens the system share sheet with the original ebook, subject to download permission. A copy saved by the same account can be shared offline. Started titles show reading or listening progress below the primary action when that action is available.
 
 ## OS Compatibility
 
@@ -135,6 +135,8 @@ The native transfer session is designed to continue through normal backgrounding
 ## UI recovery update under validation
 
 The October 2026 update keeps navigation paths and search state when switching between tabs and the sidebar. On iPhone, more than five configured sections appear as four tabs plus an explicit More list; their configured order is preserved.
+
+Search shows genres with a tag symbol. Select a genre to browse titles available to your profile. Back returns to your search results.
 
 Closing the music or audiobook player with Done keeps its queue playing. Use Now Playing to return to the same queue or pause it; Stop ends playback. Album playback uses the same queue. Signing out or switching accounts stops audio.
 
