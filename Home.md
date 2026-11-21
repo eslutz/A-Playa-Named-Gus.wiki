@@ -61,4 +61,6 @@ The source repository remains the authority for implementation details:
 
 - [Jellyfin Collections](Collections) — Movies discovery, membership, browsing and online management.
 
+When you return to Home or a recent Jellyfin library view, Gus can show the last loaded content for the active account while refreshing. Cached browsing snapshots expire after 24 hours. When a section needs to load from scratch, blank artwork and caption placeholders reserve its space. Pull to refresh to request current results.
+
 See [[Library Search and For You]] to set up recommendations and share them with Apple TV.
