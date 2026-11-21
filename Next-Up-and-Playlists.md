@@ -67,7 +67,7 @@ playback state remain supported. See [App-wide refinement](App-Wide-Refinement).
 
 ## iCloud and accounts
 
-Settings → iCloud Sync controls supplemental Gus synchronization through your private CloudKit database. Each device must independently sign in to the same Jellyfin server/user and iCloud account. Server-reported identity is used; matching names or URLs are insufficient.
+Open **Settings → iCloud Sync → Sync Gus Resume and Next Up** to manage playback sync. Check the status below that switch for changes waiting to sync. Devices that support [[For You sharing|Library-Search-and-For-You]] show its switch above the playback setting. Each device must independently sign in to the same Jellyfin server/user and iCloud account. Gus uses the identity reported by the server.
 
 For native Jellyfin lists, iCloud synchronizes Gus resume cursors, saved Next Up intent, and activity dates. Native list names, membership, order and permissions come from Jellyfin, and pending playlist edits stay on their originating device. Collections have no offline edit journal. Credentials, server URLs, signed artwork URLs, downloaded files, and imported Jellyfin watch history are excluded. Downloads remain device-local.
 
