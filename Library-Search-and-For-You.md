@@ -2,6 +2,8 @@
 
 On compatible devices, describe what you want in Search and submit. Try “mystery movies released after 2010” or “audiobooks narrated by [name].” Gus shows the interpreted filters and checks matches against your signed-in Jellyfin library. Results depend on your server’s metadata. For one literal lookup, choose **Search by Keyword**. As you type, select a suggestion to fill the field. Suggestions use no model requests.
 
+Select a genre, studio or person on a detail page to open related titles. Back returns to the detail. You can reopen the same filter from **Recent Searches**. Use **Clear Results** to finish a text search and return to your history.
+
 Open **Gus Settings → Library Intelligence** for the controls available on this device. Each choice belongs to your current Jellyfin account on this device.
 
 - **Natural Language Search** is on by default on compatible devices and controls both Search and [[Discover]]. Turn it off to use ordinary keyword search in both fields.

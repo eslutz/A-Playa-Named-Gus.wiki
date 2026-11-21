@@ -134,11 +134,11 @@ The native transfer session is designed to continue through normal backgrounding
 
 ## UI recovery update under validation
 
-The October 2026 update keeps navigation paths and search state when switching between tabs and the sidebar. On iPhone, more than five configured sections appear as four tabs plus an explicit More list; their configured order is preserved.
+On iPhone, the first three visible sections appear as tabs. Open **More** for the remaining sections, or use the separate **Search** tab. Switching tabs keeps your place. From an overflow section, Back returns to More.
 
-Search shows genres with a tag symbol. Select a genre to browse titles available to your profile. Back returns to your search results.
+Select a genre, studio or person on a detail page to browse matching titles. Back returns to that detail, including when you opened it from a link. To reopen the results later, choose the entry in **Search → Recent Searches**. When you start from a text search, Back returns through the detail to your original results. **Clear Results** returns the text search to Recent Searches.
 
-Closing the music or audiobook player with Done keeps its queue playing. Use Now Playing to return to the same queue or pause it; Stop ends playback. Album playback uses the same queue. Signing out or switching accounts stops audio.
+Closing Now Playing keeps the queue playing. Open Now Playing to return to the queue or pause it. Stop ends playback. Album playback uses the same queue. Signing out or switching accounts stops audio.
 
 Connection attempts and media preparation offer cancellation, failed requests offer retry, and long item descriptions have Show More. Restricted library/search pages can offer Continue Searching rather than declaring an empty result prematurely.
 
