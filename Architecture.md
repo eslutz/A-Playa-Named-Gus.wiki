@@ -127,7 +127,7 @@ Content deep links are the shared entry point for system integration (`Models/Co
 - **Core Spotlight** — `Services/SpotlightIndexer.swift` donates browsed items with `server|user|item` identifiers, refuses other-account continuations, and deindexes on sign-out (no watchOS/tvOS).
 - **Siri / App Intents** — `App/GusAppIntents.swift` provides a "Play media" intent and entity search.
 - **tvOS Top Shelf** — the `GusTopShelf` extension reads a Continue Watching snapshot from the `group.dev.ericslutz.gus` App Group, written by `HomeStore`.
-- **CarPlay** — `Sources/CarPlay` provides iOS-only audio templates (inert until the `carplay-audio` entitlement is granted).
+- **CarPlay** — `Sources/CarPlay` provides iPhone audio templates and shares the active account and audio player with Gus. The signed app needs the CarPlay Audio entitlement.
 
 ## Playback
 

@@ -59,6 +59,6 @@ The source repository remains the authority for implementation details:
 
 - [[Release validation plan|Release-Validation-Plan]]
 
-- [Jellyfin Collections](Collections) — Movies discovery, membership, browsing and online management.
+- [[Jellyfin Collections|Collections]] — Browse shared collections from their own tab or from Movies, Books and Audiobooks. Manage membership online.
 
 See [[Library Search and For You]] to set up recommendations and share them with Apple TV.

@@ -4,6 +4,10 @@ A Playa Named Gus targets iOS, iPadOS, tvOS, visionOS, and macOS from a single S
 
 In builds with the book detail update, **Books and Audiobooks** are separate navigation destinations on iPhone, iPad, Mac, Apple TV, and Vision Pro. Both can draw from the same Jellyfin library. In the updated detail screens, the Books grid and list show the authors credited across accessible volumes alongside the book count. Audiobook details show author and narrator credits separately. Choose **Show More** when a synopsis is clipped. On iPhone, iPad, Mac and Vision Pro, **More → Share** opens the system share sheet with the original ebook, subject to download permission. A copy saved by the same account can be shared offline. Started titles show reading or listening progress below the primary action when that action is available.
 
+Open the **Collections** tab to browse all Jellyfin collections, or choose **Collections** in Movies, Books or Audiobooks to start with that format. Add titles individually or combine ebooks and audiobooks in the same collection. Each title keeps its original series metadata and progress. See [[Jellyfin Collections|Collections]].
+
+On iPhone, iPad, Mac and Vision Pro, administrators can use **New Series** and **Edit Series** to update ebooks on an online Jellyfin 12 server. Review the affected titles before applying changes. Removing the last member clears the stack. Series with a separate server-assigned ID are read-only in Gus because Jellyfin’s ebook editor updates the series name. These edits live in Jellyfin’s library database. Embedded file tags retain their original values and can be reimported by a metadata replacement. Audiobook stacks require a series name that Jellyfin returns for the title. Standard Jellyfin 10.11.11 and 12.4.0 omit that information. [Audiobook series support is tracked in issue #55](https://github.com/eslutz/A-Playa-Named-Gus/issues/55).
+
 ## OS Compatibility
 
 The current source targets OS 26.0 or later on every platform and uses OS 27.x features when available. On tvOS 26, the account menu appears above the tabs; tvOS 27 places it in the tab sidebar header. On iOS 26.0, a bottom Now Playing return bar replaces the conditional tab accessory available from iOS 26.1. Vision stereo playback retains native rendering paths for both OS generations. See [Getting Started](Getting-Started) for build requirements; runtime and signed-release acceptance remain separate.
@@ -39,7 +43,7 @@ The current source targets OS 26.0 or later on every platform and uses OS 27.x f
 | Customizable main navigation | Implemented |
 | Deep links, Handoff, Spotlight, Siri/App Intents | Implemented |
 | Content-aware tvOS Top Shelf | Implemented |
-| CarPlay audio surface | Implemented, gated on the `carplay-audio` entitlement |
+| CarPlay audio surface | Implemented for iPhone. Apple granted CarPlay Audio. Signed-device acceptance is pending. |
 | Family-safety content gating | Implemented |
 | SharePlay / remote sessions | Implemented; SharePlay uses Apple Group Activities with item-detail system launch, remote sessions remain Jellyfin-gated |
 | watchOS companion | Implemented (on-device verification matrix pending) |
@@ -76,7 +80,7 @@ stock Jellyfin JPEG trickplay does not add thumbnails to AVKit's scrubber.
 - Background-capable downloads.
 - AVKit playback, PiP/AirPlay surfaces, and Now Playing integration where supported.
 - In-app EPUB reading via Readium (iOS/iPadOS only).
-- CarPlay audio templates (inert until the `carplay-audio` entitlement is granted). The refinement candidate offers native version/audio choices for eligible items and keeps direct playback for single-choice items.
+- On iPhone, CarPlay offers audio for the active account, including completed audio in **Downloads**. Eligible items offer native version and audio choices.
 - Handoff, Core Spotlight, and Siri/App Intents integration.
 - Dynamic Type and VoiceOver are part of the acceptance bar.
 
@@ -90,7 +94,7 @@ stock Jellyfin JPEG trickplay does not add thumbnails to AVKit's scrubber.
 
 ### visionOS
 
-- Native sidebar-adaptable tabs and glass presentation surfaces. Up to eight configured sections appear directly; larger configurations show the first seven in order plus More. Section navigation history is preserved.
+- Native sidebar-adaptable tabs and glass presentation surfaces. Vision Pro keeps Search directly available. Up to seven content sections appear beside it. Larger configurations show six content sections plus More. Section navigation history is preserved.
 - Gus Cinema immersive space.
 - MV-HEVC spatial playback through AVKit direct play.
 - SBS/TAB frame-packed playback through the RealityKit stereo screen.

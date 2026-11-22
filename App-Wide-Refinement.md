@@ -27,7 +27,7 @@ Responsive player, album, music-library and About-card layouts keep one set of c
 
 On Apple TV, closing a playlist or collection task returns to More. Finishing or canceling a version choice returns to Version on the detail page.
 
-On Vision Pro, up to eight visible sections appear directly. Larger configurations show the first seven in order plus More, preserving each section's navigation history. When More is no longer needed, selection returns to the first direct section.
+Vision Pro keeps Search directly available. Up to seven content sections appear beside it. Larger configurations show six content sections plus More. When More is no longer needed, selection returns to the first direct section.
 
 Live TV distinguishes not-configured and restricted access from request failures;
 successful sections remain usable when another fails. Actions distinguish a pending
