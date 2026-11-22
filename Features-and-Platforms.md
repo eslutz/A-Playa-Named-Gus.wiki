@@ -81,7 +81,7 @@ stock Jellyfin JPEG trickplay does not add thumbnails to AVKit's scrubber.
 - AVKit playback, PiP/AirPlay surfaces, and Now Playing integration where supported.
 - In-app EPUB reading via Readium (iOS/iPadOS only).
 - On iPhone, CarPlay offers audio for the active account, including completed audio in **Downloads**. Eligible items offer native version and audio choices.
-- Handoff, Core Spotlight, and Siri/App Intents integration.
+- Handoff, Core Spotlight, and Siri/App Intents integration. See [Siri and Shortcuts](Siri-and-Shortcuts) for action recipes and privacy settings in builds with the expanded catalog.
 - Dynamic Type and VoiceOver are part of the acceptance bar.
 
 ### tvOS
