@@ -122,9 +122,9 @@ stock Jellyfin JPEG trickplay does not add thumbnails to AVKit's scrubber.
 - Offline subtitle sidecar downloads are not in the current download scope.
 - Additional media-server backends (e.g. Emby) are deliberately out of the 1.0 scope; the provider boundary keeps the path open.
 
-## Downloaded media and transfer feedback
+## Downloads and transfer feedback
 
-The Downloaded tab/sidebar is the local library for completed media on the current device and account. Search/filter locally, browse shows by season, and start a movie, episode, audio item, or supported book directly. Manage Downloads opens transfer controls and storage information. Missing or incomplete files are not offered as playable; artwork uses a saved thumbnail or a placeholder. Home also links to Downloaded when the server cannot be reached.
+Open **Downloads** to browse completed media on this device for your account. Search locally, filter by media type, browse shows by season, or start a movie, episode, audio item or supported book. Open the ellipsis menu and choose **Manage Downloads** for transfer controls and storage information. Missing or incomplete files are not offered as playable; artwork uses a saved thumbnail or a placeholder. Home also links to Downloads when the server cannot be reached.
 
 In **Settings → Downloads**, choose **Select** and tap the downloads you want to remove, or choose **Select All**. The trash action appears when you select a download. Confirm to remove those copies from this device. If Gus reports that the account has reached its download storage limit, remove a download to make room before starting another.
 
@@ -144,6 +144,10 @@ Connection attempts and media preparation offer cancellation, failed requests of
 
 These changes are under validation and depend on the installed release. See the app repository's `Documentation/Reviews/2026-10-10-ui-remediation/REPORT.md` for finding-by-finding evidence and remaining device/accessibility checks.
 
+Recent Searches keeps up to 20 completed keyword, natural-language and metadata searches on this device for the current Jellyfin server and account. A natural-language query enters history when its results load. When natural-language search is unavailable, replay uses the same text as a keyword search. Select an entry to run it again. Use **Remove from History** on an entry or **Clear Search History** to remove them all. Removing an account deletes its search history.
+
+On iPhone, rotating keeps the current screen and navigation history, including the selected season or Downloads filter and search text.
+
 ## Saved item recovery
 
 See [Missing artwork and unavailable saved items](Stale-Media-References) for reference refresh, replacement selection, downloaded-file preservation, and progress-transfer confirmation.
@@ -156,15 +160,21 @@ See [Missing artwork and unavailable saved items](Stale-Media-References) for re
 
 The follow-up TV interface uses the same plus symbol for Add to Next Up and the list-with-plus symbol for Add to Playlist throughout Gus. Resume progress sits on the bottom of artwork; watched posters use a written Watched status. TV detail actions have visible labels. The sidebar header contains the current account and server avatar, with profile editing and saved-account switching. Library filters scroll with the library heading. Cast captions have inset, wrapping text, and About uses wide sections instead of narrow horizontal cards.
 
-Open **Settings → Account → View and Edit Profile** on iPhone, iPad, Mac and Vision Pro. On Apple TV, use the account menu at the top of the expanded sidebar on tvOS 27, or Settings on tvOS 26. The Watch companion receives profile name updates from the paired iPhone when WatchConnectivity is available.
+In **Settings → Account**, select the row with your username on iPhone, iPad, Mac or Vision Pro. On Apple TV, use the account menu at the top of the expanded sidebar on tvOS 27, or Settings on tvOS 26. The Watch companion receives profile name updates from the paired iPhone when WatchConnectivity is available.
 
-The editor updates your Jellyfin username, preferred audio and subtitle languages, profile picture and password. **Change Profile Picture** opens the system Photos picker on iPhone, iPad, Mac and Vision Pro. Apple TV lets you choose a photo accessible to your account in Jellyfin. To change your password, enter and confirm the new password. Renaming the user changes your Jellyfin sign-in name. Changing the password signs your other Jellyfin devices out.
+The editor updates your Jellyfin username, preferred audio and subtitle languages, profile picture and password. Select your picture or its edit badge and choose **Choose Photo** or **Remove Photo**. The photo picker uses Photos on iPhone, iPad, Mac and Vision Pro and your Jellyfin library on Apple TV. To change your password, enter it twice. The eye beside each new-password field reveals or conceals that entry. Renaming the user changes your Jellyfin sign-in name. Changing the password signs your other Jellyfin devices out.
 
-Enter your current Jellyfin password to save. In builds that support passwordless profile editing, leave Current Password blank if your account has no password. Choose **Save** on iPhone, iPad or Apple TV, or **Save Changes** on Mac or Vision Pro. If the server accepts only part of an edit or reports an uncertain result, use **Reload Profile** to check what was saved.
+When Jellyfin enables Quick Connect, choose **Quick Connect → Authorize Another Device** in your profile. Enter the six-digit code displayed on the device you want to sign in, then choose **Authorize Device**. Both devices must use the same Jellyfin server.
+
+Enter your current Jellyfin password to save profile edits. In builds that support passwordless profile editing, leave Current Password blank if your account has no password. Choose **Save** on iPhone, iPad or Apple TV, or **Save Changes** on Mac or Vision Pro. If the server accepts only part of an edit or reports an uncertain result, use **Reload Profile** to check what was saved.
 
 Playback Details describes delivery, source video metadata, and tracks as readable information. Native AVKit audio/subtitle selectors are retained; a distinct Server Tracks menu appears only for choices that require Jellyfin. These changes are in PR #30 and still require signed distribution and physical-device acceptance. Mac visual verification remains incomplete; source builds and hosted Mac unit tests pass. The owner confirmed the earlier HEVC playback repair works on their TV.
 
 Hero download controls use the same sizing as neighboring actions on iPhone, iPad, Mac, and Vision Pro, including queued, active, paused, and completed states. tvOS does not support downloads.
+
+## Client logs
+
+Open **Settings → Developer → Client Logs** to inspect recent app events. Choose an event for its recorded fields or **View All Events** for the full list. Under **Device Performance**, select the retained report count and then a report to see its available details. Reports arrive periodically on platforms with MetricKit support.
 
 ## Discover and requests
 
@@ -172,7 +182,15 @@ Hero download controls use the same sizing as neighboring actions on iPhone, iPa
 
 ## iOS appearance and browsing
 
-Settings → Appearance keeps light/dark appearance separate from Theme. Theme offers Gus Default, Apple Default, or an opaque custom accent selected with the system color picker. The choice stays on this device across accounts and relaunches; other platforms retain Gus colors. Custom control tints adjust for readable contrast, while semantic status colors remain unchanged.
+Settings → Appearance keeps light/dark appearance separate from Theme. Theme offers Gus Default, Apple Default, or an opaque custom accent selected with the system color picker. The choice stays on this device across accounts and relaunches. The selected accent is the base color for themed controls. The rendered tint and foreground can vary by background, appearance and Increase Contrast.
+
+In **Settings → Appearance**, enable **Show Series Progress** to show available progress on series artwork. It starts off on each device. Individual episode progress is shown independently. Season selection lists all available seasons. In episode rows the description follows the last line of the title, and an episode without a description leaves space only for its title.
+
+## Age range and content restrictions
+
+On supported iPhone, iPad and Mac builds, Gus offers an age-range check after sign-in. Choose **Not Now** if sharing is optional, or run **Check Age Range** later in **Settings → Content Restrictions**. When Apple requires sharing, Gus checks before opening media. If you first try to play audio through CarPlay or Siri, open Gus on your iPhone to complete the required check.
+
+A shared range below 13 sets the maximum to **All Ages**, 13–15 to **Teen**, and 16–17 to **Mature**. These limits hide unrecognized and unrated media. You can choose a stricter household rating. Only an updated Apple range can raise the age-based maximum. A shared adult range leaves your household settings in effect. The limit applies on this device across Jellyfin accounts. Set Jellyfin parental controls to manage access from other clients.
 
 Home combines Recently Added shelves by media type across accessible libraries. All Next Up supports list and grid layouts. Library toolbars retain separate layout and filter controls; the filter uses the native decreasing-lines symbol. Closing Now Playing leaves prepared audio running in the mini-player. Read-only sheets use leading Close; editors use trailing Done or Save.
 

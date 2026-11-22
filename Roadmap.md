@@ -54,7 +54,7 @@ Promote future features into a milestone only after the 1.0 launch scope is stab
 
 ## October 2026 offline experience (#15, #16)
 
-Download feedback and the Downloaded library are implemented locally with automated and platform-build verification tracked in the app repository. Physical iPhone background completion and airplane-mode playback remain acceptance gates; these issues stay open until those checks pass.
+Download feedback and the Downloads library are implemented locally with automated and platform-build verification tracked in the app repository. Physical iPhone background completion and airplane-mode playback remain acceptance gates; these issues stay open until those checks pass.
 
 ## Current October 11 validation
 

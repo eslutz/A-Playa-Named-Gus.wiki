@@ -52,6 +52,6 @@ With the relevant permissions, **Issues** shows your issue history and status fi
 
 **Blocklist** is permission-gated. Authorized users can review blocked titles, block a title from its detail page, or remove it after confirmation. Read the removal confirmation carefully: Seerr also removes the title's catalog record and associated request/issue history. This does not delete media files from the media server.
 
-Requests for other users and full server setup or administration remain outside this integration. **Open Seerr** opens the server's web interface. All of these additions remain under candidate validation; a design proposal does not establish release acceptance.
+Requests for other users and full server setup or administration remain outside this integration. The refresh button in the toolbar reloads the current preferences, issues or blocklist view. **Open Seerr** has an external-link arrow and opens the server's web interface. All of these additions remain under candidate validation; a design proposal does not establish release acceptance.
 
 The iOS connection and sign-in flows use a balanced, keyboard-aware layout with prominent actions. Submission confirmation distinguishes pending approval from availability and links to My Requests. Empty history and confirmed removal have compact states with a clear return path.
