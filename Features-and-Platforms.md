@@ -37,7 +37,7 @@ The current source targets OS 26.0 or later on every platform and uses OS 27.x f
 | AirPlay and PiP surfaces | Implemented where supported, manual verification still matters |
 | Music and audiobook playback | Implemented (queue, shuffle/repeat, speed, chapters) |
 | Photo library browsing | Implemented |
-| Live TV / DVR | Implemented |
+| Live TV / DVR | Channels, recordings, and scheduled recording management. Builds with Guide add current and upcoming listings and permission-gated recording. |
 | Books (EPUB reading on iOS/iPadOS) | Implemented |
 | Offline downloads | Implemented on non-tvOS platforms |
 | Customizable main navigation | Implemented |
@@ -49,6 +49,12 @@ The current source targets OS 26.0 or later on every platform and uses OS 27.x f
 | watchOS companion | Implemented (on-device verification matrix pending) |
 | visionOS Gus Cinema | Implemented |
 | visionOS spatial/stereo playback | Implemented with direct-play requirements and graceful fallback |
+
+## Live TV Guide and fullscreen video
+
+Open **Live TV → Guide** to browse current and upcoming airings. Narrow screens show a schedule grouped by channel, and wider screens show channels against a timeline. Choose a date or select **Now**. Open a current airing to watch its channel. With Jellyfin DVR management permission, open a current or upcoming airing and choose **Record**. A recording is marked Scheduled after Gus sees its timer on the server.
+
+On iPhone and iPad, fullscreen video uses Apple’s playback controls. Tap the video to reveal the close button and other controls. Choose a Jellyfin version and available server-side audio or subtitle tracks before starting playback from detail.
 
 ## Refinement candidate
 

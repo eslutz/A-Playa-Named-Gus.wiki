@@ -14,7 +14,7 @@ Before setup, **Hide Menu Item** appears below **Connect to Seerr**. Choose it t
 
 Open **My Requests** from the three-dot menu in Discover to see your request history. The menu also includes **Discover Settings** and, for managers, **Manage Requests**. On Apple TV, **My Requests** is a button at the top of Discover.
 
-When Trending is enabled, the featured carousel chooses up to eight permitted movies and series from that shelf each day. Swipe between cards, choose a page dot, or pause automatic rotation. Open the displayed title by selecting anywhere on its card. Reduce Motion and VoiceOver keep rotation manual.
+When Trending is enabled, the featured carousel chooses up to eight permitted movies and series from that shelf each day. Swipe between cards or choose a page dot. The active dot fills over the seven-second interval before the next card. Pause freezes the countdown, and Play resumes it. Open the displayed title by selecting anywhere on its card. Reduce Motion and VoiceOver keep rotation manual.
 
 Seerr controls which shelves appear and their order. Browse Popular Movies and Popular TV Series, or choose a movie genre, studio, TV genre, or network to see its titles. Search Discover for movies, shows, and people. Search here uses the connected Seerr catalog.
 
