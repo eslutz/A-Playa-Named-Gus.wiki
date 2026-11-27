@@ -1,5 +1,7 @@
 # Library Search and For You
 
+On iPhone and in compact iPad windows, open Library Search with the magnifying-glass button beside the tab bar. In regular-width iPad windows and on Mac, select **Search** in the sidebar. On Vision Pro, select **Search** in the vertical tab bar. The **Clear Search History** button is below the list of recent searches and asks you to confirm. On Apple TV, select the **Search** tab.
+
 On compatible devices, describe what you want in Search and submit. Try “mystery movies released after 2010” or “audiobooks narrated by [name].” Gus shows the interpreted filters and checks matches against your signed-in Jellyfin library. Results depend on your server’s metadata. For one literal lookup, choose **Search by Keyword**. As you type, select a suggestion to fill the field. Suggestions use no model requests.
 
 Select a genre, studio or person on a detail page to open related titles. Back returns to the detail. You can reopen the same filter from **Recent Searches**. Use **Clear Results** to finish a text search and return to your history.
