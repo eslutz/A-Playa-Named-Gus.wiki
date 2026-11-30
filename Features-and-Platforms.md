@@ -56,7 +56,7 @@ The current source targets OS 26.0 or later on every platform and uses OS 27.x f
 
 ## Live TV Guide and fullscreen video
 
-Open **Live TV → Guide** to browse current and upcoming airings. Narrow screens show a schedule grouped by channel, and wider screens show channels against a timeline. Choose a date or select **Now**. Open a current airing to watch its channel. With Jellyfin DVR management permission, open a current or upcoming airing and choose **Record**. A recording is marked Scheduled after Gus sees its timer on the server.
+Open **Live TV → Guide** to browse current and upcoming airings. Channels shows the channel number to the left of the logo when Jellyfin provides one. On iPhone in portrait, swipe sideways to browse times while channel numbers and logos stay in place. The guide highlights live programs and marks the current time with a vertical line. Choose a date or select **Now** to return to current listings. With accessibility text sizes, the guide shows a schedule grouped by channel. Open a current airing to watch its channel. With Jellyfin DVR management permission, open a current or upcoming airing and choose **Record**. A recording is marked Scheduled after Gus sees its timer on the server.
 
 On iPhone and iPad, fullscreen video uses Apple’s playback controls. Tap the video to reveal the close button and other controls. Choose a Jellyfin version and available server-side audio or subtitle tracks before starting playback from detail.
 
