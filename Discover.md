@@ -14,7 +14,7 @@ Before setup, **Hide Menu Item** appears below **Connect to Seerr**. Choose it t
 
 Open **My Requests** from the three-dot menu in Discover to see your request history. The menu also includes **Discover Settings** and, for managers, **Manage Requests**. On Apple TV, **My Requests** is a button at the top of Discover.
 
-When Trending is enabled, the featured carousel chooses up to eight permitted movies and series from that shelf each day. Swipe between cards or choose a page dot. The active dot fills over the seven-second interval before the next card. Pause freezes the countdown, and Play resumes it. Open the displayed title by selecting anywhere on its card. Reduce Motion and VoiceOver keep rotation manual.
+When Trending is enabled, the featured carousel chooses up to eight permitted movies and series from that shelf each day. Use the previous and next arrows to change cards. The dots show your position, and the active dot fills during the seven seconds before the next card. On Vision Pro the controls sit along the bottom of the artwork. With Look to Scroll enabled, glance near a shelf’s side edges to browse titles or near the page’s upper and lower edges to move between shelves. Pause freezes the countdown, and Play resumes it. Open the displayed title by selecting anywhere on its card. Reduce Motion and VoiceOver keep rotation manual.
 
 Seerr controls which shelves appear and their order. Browse Popular Movies and Popular TV Series, or choose a movie genre, studio, TV genre, or network to see its titles. Search Discover for movies, shows, and people. Search here uses the connected Seerr catalog.
 
@@ -50,7 +50,7 @@ An expired session offers **Sign In Again**; a network failure offers retry. A t
 
 With the relevant permissions, **Issues** shows your issue history and status filters. Open an issue to read comments, add a comment, or resolve/reopen it when allowed. A title known to Seerr can offer **Report an Issue** with a problem type and description. If an issue submission has an uncertain outcome, check the issue history before submitting it again.
 
-**Blocklist** is permission-gated. Authorized users can review blocked titles, block a title from its detail page, or remove it after confirmation. Read the removal confirmation carefully: Seerr also removes the title's catalog record and associated request/issue history. This does not delete media files from the media server.
+**Blocklist** is permission-gated. Authorized users can review blocked titles, choose **More actions → Add to blocklist** on its detail page, or remove it after confirmation. Read the removal confirmation carefully: Seerr also removes the title's catalog record and associated request/issue history. This does not delete media files from the media server.
 
 Requests for other users and full server setup or administration remain outside this integration. The refresh button in the toolbar reloads the current preferences, issues or blocklist view. **Open Seerr** has an external-link arrow and opens the server's web interface. All of these additions remain under candidate validation; a design proposal does not establish release acceptance.
 
