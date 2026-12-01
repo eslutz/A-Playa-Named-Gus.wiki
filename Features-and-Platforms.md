@@ -107,6 +107,7 @@ stock Jellyfin JPEG trickplay does not add thumbnails to AVKit's scrubber.
 ### visionOS
 
 - Native sidebar-adaptable tabs and glass presentation surfaces. Search comes first in the vertical tab bar. Home is the default starting section. Up to seven content sections appear beside it. Larger configurations show six content sections plus More. Section navigation history is preserved.
+- Vision Pro glass adapts to room lighting. Saved light and dark choices from older builds use the system appearance.
 - Live TV and Downloads keep their section picker in place as content changes. Downloads provides a direct **Manage downloads** action.
 - Gus Cinema immersive space.
 - MV-HEVC spatial playback through AVKit direct play.
