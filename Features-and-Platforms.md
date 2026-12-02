@@ -60,6 +60,8 @@ Open **Live TV → Guide** to browse current and upcoming airings. Channels show
 
 In the Vision Pro update following build 65, **Play** and **Resume** open the system player while Gus prepares the stream. You can use the player’s upper-leading dismissal control during loading or playback to return to the screen you opened it from.
 
+In builds with the Vision Pro autoplay fix, the system player stays open while the next episode loads with **Auto-play next episode** enabled, so playback can continue in the Apple Environment you selected.
+
 On iPhone and iPad, fullscreen video uses Apple’s playback controls. Tap the video to reveal the close button and other controls. Choose a Jellyfin version and available server-side audio or subtitle tracks before starting playback from detail.
 
 ## Refinement candidate
