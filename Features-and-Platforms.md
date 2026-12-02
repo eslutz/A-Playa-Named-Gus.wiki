@@ -64,6 +64,12 @@ In builds with the Vision Pro autoplay fix, the system player stays open while t
 
 On iPhone and iPad, fullscreen video uses Apple’s playback controls. Tap the video to reveal the close button and other controls. Choose a Jellyfin version and available server-side audio or subtitle tracks before starting playback from detail.
 
+### Skip intro and credits
+
+When Jellyfin supplies media segments for the primary streaming version, **Skip Intro** and **Skip Credits** appear during those segments. On Apple TV and Vision Pro, look for the contextual action in the player. On iPhone and iPad, tap the button over the video. On Mac, open the player's action menu. On Apple Watch, use the button below the video.
+
+**Skip Credits** jumps to the end of the marked credits so you can still see any footage after them. When the credits reach the end of the video, Gus completes the item immediately and continues in playlist order or starts the next episode when **Auto-play next episode** is enabled.
+
 ## Refinement candidate
 
 The [app-wide refinement guide](App-Wide-Refinement) covers account recovery,
