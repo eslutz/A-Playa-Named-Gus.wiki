@@ -92,14 +92,14 @@ xcodebuild test -project 'A Playa Named Gus.xcodeproj' -scheme 'Gus iOS Unit Tes
 ## Format and Validate Strings
 
 ```sh
-Scripts/format.sh
+swiftformat Sources Tests
 swiftformat Sources Tests --lint
 jq empty Resources/Localizable.xcstrings
 ```
 
 ## Demo Server
 
-`Scripts/demo-server.sh` runs a local Jellyfin container over the rights-cleared `sample_media/` folder (git-ignored). Debug builds sign straight in via the `--gus-demo-server` launch argument or the Connect screen's demo button. See `Documentation/AppStore/demo-server.md`.
+`Tests/Fixtures/Servers/demo-server.sh` runs a local Jellyfin container over the rights-cleared `sample_media/` folder (git-ignored). Debug builds sign straight in via the `--gus-demo-server` launch argument or the Connect screen's demo button. See `Documentation/AppStore/demo-server.md`.
 
 ## Manual Smoke Test
 

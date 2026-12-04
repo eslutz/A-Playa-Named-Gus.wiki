@@ -46,7 +46,7 @@ A strong PR includes:
 Recommended validation:
 
 ```sh
-Scripts/format.sh
+swiftformat Sources Tests
 swiftformat Sources Tests --lint
 jq empty Resources/Localizable.xcstrings
 git diff --check

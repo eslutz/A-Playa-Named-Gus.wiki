@@ -18,9 +18,10 @@ is a separate integer; Xcode Cloud assigns build numbers for its runs.
 
 The app repo contains the shared generated Xcode project, shared schemes, and pinned
 `Package.resolved`. `project.yml` remains authoritative. Regenerate after source/resource
-inventory changes and run `python3 Scripts/check-cloud-project.py` before committing.
-The check tolerates Xcode's informational scheme rewrites but compares target IDs,
-actions, configurations, and dependency pins. Cloud does not regenerate the project.
+inventory changes with `SWIFT_DETERMINISTIC_HASHING=1 xcodegen generate` and commit the
+result. The Build macOS workflow regenerates the project and fails if the tracked copy or
+the dependency pins differ; `git restore` scheme rewrites Xcode makes when you open the
+project. Cloud does not regenerate the project.
 
 `ci_scripts/ci_post_clone.sh` handles Apple's working directory and accepts only the
 verified Cloud account UUID or Developer Team ID. It always writes signing Team ID

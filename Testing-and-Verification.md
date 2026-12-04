@@ -19,7 +19,7 @@ xcodebuild -resolvePackageDependencies -project 'A Playa Named Gus.xcodeproj' -s
 ## Formatting and Static Checks
 
 ```sh
-Scripts/format.sh
+swiftformat Sources Tests
 swiftformat Sources Tests --lint
 jq empty Resources/Localizable.xcstrings
 git diff --check

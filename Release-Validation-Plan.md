@@ -336,8 +336,6 @@ The final gate includes:
 6. Existing keyless checks:
 
    ```sh
-   python3 Scripts/test-cloud-bootstrap.py
-   python3 Scripts/check-cloud-project.py
    swift Scripts/app-store-connect.swift self-test
    swift Scripts/app-store-connect.swift preflight
    ```
