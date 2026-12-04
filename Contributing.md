@@ -5,7 +5,7 @@ A Playa Named Gus is being prepared as an open source Apple-first Jellyfin clien
 ## Before You Start
 
 - Read [[Architecture|Architecture]].
-- Check the live roadmap in [`Documentation/ROADMAP.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/Documentation/ROADMAP.md) for current milestone scope.
+- Check the live roadmap in [[Roadmap|Roadmap]] for current milestone scope.
 - Check existing [issues](https://github.com/eslutz/A-Playa-Named-Gus/issues) and [discussions](https://github.com/eslutz/A-Playa-Named-Gus/discussions) before opening duplicates.
 - Keep changes narrowly scoped.
 
@@ -34,6 +34,10 @@ xcodegen generate
 after adding, deleting, or renaming files, targets, resources, or build settings.
 
 ## Pull Request Expectations
+
+Target `main` and pass the required **PR Checks** job. Code and configuration
+changes also need a passing **Gus PR Tests** run in Xcode Cloud. Markdown-only
+and Design-only PRs use the GitHub check alone. See the [pipeline policy](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/Documentation/AppStore/pipeline-policy.md).
 
 A strong PR includes:
 
@@ -85,5 +89,5 @@ jq empty Resources/Localizable.xcstrings
 Keep documentation current as part of the same change that changes behavior.
 
 - Use `Documentation/adr/` for significant technical decisions.
-- Use `Documentation/ROADMAP.md` for milestone scope and status.
+- Use [[Roadmap|Roadmap]] for milestone scope and status.
 - Use this wiki for contributor and user-facing project docs.

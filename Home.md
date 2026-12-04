@@ -50,7 +50,7 @@ The source repository remains the authority for implementation details:
 
 - [`README.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/README.md) - compact project summary and build commands.
 - [`AGENTS.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/AGENTS.md) / [`CLAUDE.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/CLAUDE.md) - maintainer and agent working context.
-- [`Documentation/ROADMAP.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/Documentation/ROADMAP.md) - milestone plan to App Store submission.
+- [[Roadmap|Roadmap]] - milestone plan to App Store submission.
 - [`Documentation/adr/`](https://github.com/eslutz/A-Playa-Named-Gus/tree/main/Documentation/adr) - accepted architecture decisions (ADR 0001–0010).
 - [`Documentation/AppStore/`](https://github.com/eslutz/A-Playa-Named-Gus/tree/main/Documentation/AppStore) - App Store readiness packet.
 - [`Documentation/watchos-brief.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/Documentation/watchos-brief.md), [`family-safety-brief.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/Documentation/family-safety-brief.md), and [`visionos-3d-playback-plan.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/Documentation/visionos-3d-playback-plan.md) - feature briefs and acceptance artifacts.

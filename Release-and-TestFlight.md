@@ -1,17 +1,34 @@
 # Release and TestFlight
 
-## Current release workflow
+## Current release workflows
 
-All five required GitHub PR checks must pass for the release inputs, including native Apple Silicon macOS build and unit tests with an explicit arm64 destination. All simulator builds and tests run locally. The manual, main-only Gus Internal TestFlight workflow performs four internal-only device archives and four distributions to Gus Internal; it does not repeat the native Mac tests. The duplicate Cloud test action emitted an ambiguous-destination warning and was removed without adding a waiver. Keep the global architecture override and strict archive warning/signing gates.
+GitHub requires **PR Checks** for every PR. **Gus PR Tests** builds and tests
+macOS in Xcode Cloud for code and configuration changes. Markdown-only and
+Design-only PRs skip Cloud. Local test results and signed archive acceptance
+remain separate. See the [pipeline policy](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/Documentation/AppStore/pipeline-policy.md).
 
-Watch is embedded in iOS and Top Shelf in tvOS. Verify processing and actual group availability separately from archives. Physical-device testing and local native Mac runtime remain excluded from the current validation scope; TestFlight availability does not establish installation acceptance. Historical outcomes below retain their original scope.
+Both release workflows run manually from `main`. They make clean archives for
+iOS, macOS, tvOS, and visionOS and distribute processed builds to **Gus Internal**.
+
+| Workflow | Archive audience | Use |
+| --- | --- | --- |
+| Gus Internal TestFlight | TestFlight (Internal Testing Only) | Routine internal betas |
+| Gus Release Candidate | App Store Connect | A candidate eligible for external TestFlight or App Store submission |
+
+Qualify the exact release-candidate build internally before adding it to an
+external group in App Store Connect. External promotion and TestFlight App
+Review are manual. Archive eligibility is chosen when the build is exported.
+
+Watch is embedded in iOS and Top Shelf in tvOS. Verify signed exports,
+processing, group availability, and tester installation separately. The runs
+below are historical evidence for their recorded revisions.
 
 ## Build 23 recovery
 
 Build 23 failed before tests ran because the architecture preflight required repository files during Cloud's `test-without-building` phase. [PR #29](https://github.com/eslutz/A-Playa-Named-Gus/pull/29) scopes that check to compilation; ARM-only builds and archives remain enforced. PR #29 merged as `6fd4a86` after all 13 required checks passed, with no review findings. Build 24 completed all 12 test, archive, and internal TestFlight actions successfully. Its 18 raw log bundles contain zero Intel build actions but two multiple-matching-destination warnings in Mac and visionOS test execution, so strict warning-free acceptance remains open.
 
-Gus uses GitHub Actions for source checks and Xcode Cloud for signed archives and
-TestFlight distribution. The initial marketing version is **1.0.0**. The build number
+Gus uses GitHub Actions for source checks and Xcode Cloud for the macOS PR
+build and test action, signed archives, and TestFlight distribution. The initial marketing version is **1.0.0**. The build number
 is a separate integer; Xcode Cloud assigns build numbers for its runs.
 
 ## Prepared locally
@@ -19,14 +36,13 @@ is a separate integer; Xcode Cloud assigns build numbers for its runs.
 The app repo contains the shared generated Xcode project, shared schemes, and pinned
 `Package.resolved`. `project.yml` remains authoritative. Regenerate after source/resource
 inventory changes with `SWIFT_DETERMINISTIC_HASHING=1 xcodegen generate` and commit the
-result. The Build macOS workflow regenerates the project and fails if the tracked copy or
-the dependency pins differ; `git restore` scheme rewrites Xcode makes when you open the
-project. Cloud does not regenerate the project.
+result. GitHub PR Checks verifies generated project drift and dependency pins
+for code and configuration PRs. Cloud builds the checked-in project.
 
 `ci_scripts/ci_post_clone.sh` handles Apple's working directory and accepts only the
 verified Cloud account UUID or Developer Team ID. It always writes signing Team ID
 `QS3GC3CT43` into the automatic-signing `Config/Local.xcconfig`; the account UUID never
-becomes a signing Team ID. All **9/9** isolated bootstrap tests pass, covering both
+becomes a signing Team ID. The October onboarding run passed **9/9** isolated bootstrap tests, covering both
 accepted identifiers, missing/wrong identifiers before any signing write, required
 project/pins, repository paths, and local generation. No signing secrets belong in GitHub CI.
 

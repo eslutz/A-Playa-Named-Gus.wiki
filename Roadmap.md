@@ -1,6 +1,6 @@
 # Roadmap
 
-The detailed source-of-truth roadmap lives in [`Documentation/ROADMAP.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/Documentation/ROADMAP.md). This wiki page summarizes the current milestone shape.
+Track implementation work in [GitHub issues](https://github.com/eslutz/A-Playa-Named-Gus/issues). This page summarizes the current milestones.
 
 ## Milestone Summary
 
@@ -24,25 +24,25 @@ A Playa Named Gus covers connect, sign-in, browse, search, item detail, video pl
 
 ## M8 App Store Readiness
 
-M8 is the active release-readiness milestone. The readiness packet under `Documentation/AppStore/` is drafted, the privacy manifest (`Resources/PrivacyInfo.xcprivacy`) is bundled, the paid Developer Team ID is committed, and the GitHub Actions / Xcode Cloud ownership split is defined. Gus has its App Store Connect record; account-wide API authentication and initial Cloud onboarding are verified. The app repairs and bootstrap repair are published to `origin/main`. Cloud Build 1 failed its account/signing identifier guard; repaired Build 2 passed all four iOS/macOS/tvOS/visionOS BUILD actions at code commit `084a470`, resolving all 16 pinned repositories. All 9/9 bootstrap checks pass. Remaining release work:
+M8 is the active release-readiness milestone. The readiness packet under `Documentation/AppStore/` is drafted, the privacy manifest (`Resources/PrivacyInfo.xcprivacy`) is bundled, the paid Developer Team ID is committed, and GitHub PR Checks and Xcode Cloud Gus PR Tests cover PR qualification. Gus has its App Store Connect record; account-wide API authentication and initial Cloud onboarding are verified. The app repairs and bootstrap repair are published to `origin/main`. Cloud Build 1 failed its account/signing identifier guard; repaired Build 2 passed all four iOS/macOS/tvOS/visionOS BUILD actions at code commit `084a470`, resolving all 16 pinned repositories. All 9/9 bootstrap checks pass. Remaining release work:
 
 - App Store Connect privacy answers.
 - Signed Release archive and per-platform capability validation.
 - Metadata and App Privacy answers on the existing App Store Connect app record.
 - Screenshot and preview capture.
 - Review-guidelines compliance sign-off.
-- TestFlight beta.
+- Internal beta through Gus Internal TestFlight. Qualify external beta candidates through Gus Release Candidate.
 
 ## M9 Submission & Launch
 
 - Release regression matrix across every core flow on every platform.
-- Xcode Cloud archive, upload, and submit for review.
+- Create an App Store–eligible archive with Gus Release Candidate and submit it for review in App Store Connect.
 - Review response and resubmission.
 - Post-launch crash/feedback monitoring and a 1.0.x backlog.
 
 ## Future Features
 
-Tracked in `Documentation/ROADMAP.md` and intentionally outside the 1.0 launch path. Several originally-future items have since shipped (customizable navigation, content deep links and system integration, and substantial music/photos/Live TV/books/CarPlay/SharePlay/family-safety/watchOS work). Still genuinely future:
+These features are outside the 1.0 launch path. Several originally-future items have since shipped (customizable navigation, content deep links and system integration, and substantial music/photos/Live TV/books/CarPlay/SharePlay/family-safety/watchOS work). Still genuinely future:
 
 - Expanded immersive environments for Gus Cinema.
 - An Apple Intelligence library assistant and generated artwork.

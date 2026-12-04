@@ -2,6 +2,14 @@
 
 This page captures the normal validation flow for A Playa Named Gus changes.
 
+## Pull request checks
+
+GitHub **PR Checks** validates repository files on every pull request.
+Xcode Cloud **Gus PR Tests** performs the single macOS build and test action
+for code and configuration changes. Markdown-only and Design-only changes
+skip the Cloud run. Simulator builds and tests remain local. See the
+[pipeline policy](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/Documentation/AppStore/pipeline-policy.md).
+
 ## Before Building
 
 Regenerate the project whenever files or targets change:
@@ -117,7 +125,7 @@ A change is not complete until:
 - New screens have loading, empty, and error states.
 - Accessibility behavior is considered for VoiceOver, Dynamic Type, focus, and contrast.
 - Any deviation from the native-first mandate is justified in the commit.
-- `Documentation/ROADMAP.md` and the wiki are updated when scope or behavior changes.
+- Update the [[Roadmap|Roadmap]] and relevant wiki pages when scope or behavior changes.
 
 ## Download progress and offline-library acceptance
 
@@ -175,7 +183,7 @@ Mac Local Servers lists the real Jellyfin server after the authorized UDP receiv
 
 The authoritative current evidence and remaining limits are recorded in `Documentation/Reviews/2026-10-11-auth-device-repair/REPORT.md`. The app repairs and bootstrap repair are published to `origin/main`. Cloud Build 1 failed the account/signing identifier check; repaired Build 2 completed successfully for all four iOS/macOS/tvOS/visionOS BUILD actions at code commit `084a470`. Its logs verify resolution of all 16 pinned repositories. Later documentation, CI configuration, and test-isolation changes retain that app-source build provenance. Signed Release archive validation, upload, and TestFlight installation remain separate acceptance gates; see [[Release and TestFlight|Release-and-TestFlight]].
 
-The separate GitHub matrix initially selected an obsolete Xcode 27.0 SDK and failed iOS/iPadOS compilation on Duo layout symbols. CI now selects the hosted 27.1 toolchain with an explicit minimum-SDK check; all six platform builds passed in run 38187673465. The Mac unit-only sandbox entitlement fixture cleared the previous test-host launch failure: 288 Swift Testing cases and three XCTest performance cases passed. That run passed 12/13 jobs; one actual iPhone audio completion-wait assertion failed, with its precise cause unproven. The stateful playback suites share a process-wide audio session and are now isolated under one native serialized parent while retaining real WAV completion assertions. The repeated failure and subsequent hosted acceptance are recorded below. Xcode Cloud uses the separately verified 27.1 RC configuration; those candidates retained unchanged app source.
+The separate GitHub matrix initially selected an obsolete Xcode 27.0 SDK and failed iOS/iPadOS compilation on Duo layout symbols. That October matrix switched to the hosted 27.1 toolchain with an explicit minimum-SDK check; all six platform builds passed in run 38187673465. The Mac unit-only sandbox entitlement fixture cleared the previous test-host launch failure: 288 Swift Testing cases and three XCTest performance cases passed. That run passed 12/13 jobs; one actual iPhone audio completion-wait assertion failed, with its precise cause unproven. The stateful playback suites share a process-wide audio session and are now isolated under one native serialized parent while retaining real WAV completion assertions. The repeated failure and subsequent hosted acceptance are recorded below. Xcode Cloud uses the separately verified 27.1 RC configuration; those candidates retained unchanged app source.
 
 
 The following isolation run `38190182036` passed 12/13 jobs: all six builds and

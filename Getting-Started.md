@@ -124,7 +124,7 @@ When locating a built `.app`, scope `find` to the correct product directory such
 - [[Architecture|Architecture]]
 - [[Testing and Verification|Testing-and-Verification]]
 - [`AGENTS.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/AGENTS.md)
-- [`Documentation/ROADMAP.md`](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/Documentation/ROADMAP.md)
+- [[Roadmap|Roadmap]]
 
 ## iPhone redesign candidate
 

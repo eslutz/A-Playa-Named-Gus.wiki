@@ -1,6 +1,14 @@
 # App Store Readiness
 
-A Playa Named Gus has a drafted App Store readiness packet, a bundled privacy manifest, committed signing inputs, and a defined CI ownership split. The Gus App Store Connect record, account-wide API authentication, and initial Xcode Cloud onboarding are verified. Cloud Build 2 passed all four iOS/macOS/tvOS/visionOS BUILD actions for published code commit `084a470`, after repairing the identity check that stopped Build 1. All 16 pinned repositories resolved in Cloud, and 9/9 local bootstrap checks pass. Signed Release archive validation, screenshots, TestFlight, and submission remain work in roadmap milestone M8.
+Gus has an App Store Connect record, a privacy manifest, and tracked signing
+inputs. GitHub PR Checks and Xcode Cloud Gus PR Tests cover PR qualification.
+Use Gus Internal TestFlight for internal-only betas and Gus Release Candidate
+for builds eligible for external testing or App Store submission. Manual
+promotion, signed archive verification, review, and install acceptance are
+separate release steps. See [[Release and TestFlight|Release-and-TestFlight]].
+
+The October onboarding evidence below records the initial Cloud and local
+bootstrap results for their original revisions.
 
 ## Source Packet
 
@@ -11,7 +19,7 @@ Materials live in `Documentation/AppStore/`:
 - `privacy-labels.md` - draft App Privacy answers.
 - `review-compliance-audit.md` - App Review self-audit, including downloaded media.
 - `signing-capabilities.md` - signing and capability gaps.
-- `ci-strategy.md` - GitHub Actions vs. Xcode Cloud ownership split.
+- [Pipeline policy](https://github.com/eslutz/A-Playa-Named-Gus/blob/main/Documentation/AppStore/pipeline-policy.md) - PR checks, release signing, and distribution workflows.
 - `app-store-metadata.md` - draft product metadata.
 - `accessibility.md` - accessibility readiness and release validation matrix.
 - `diagnostics-reliability.md` - Apple-native crash/MetricKit/performance/diagnostics plan.
