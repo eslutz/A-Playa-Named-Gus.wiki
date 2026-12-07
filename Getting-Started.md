@@ -105,6 +105,8 @@ jq empty Resources/Localizable.xcstrings
 
 In Gus builds with promotional playback, connect to a Jellyfin server running the Projectionist Promos plugin. Open **Settings → Playback** and turn on **Promos Before Movies** or **Promos Before and Between Episodes**. Both are off by default. Gus saves each choice for the signed-in Jellyfin account on that device, including Apple Watch.
 
+If Gus can’t reach Projectionist Promos, both switches are disabled and Playback settings explains the requirement. Choose **Check Again** after installing the plugin or restoring the connection.
+
 The server chooses which trailers, pre-rolls, or announcements to play. Choose **Skip Promotions** during preparation or playback to start the feature, or **Skip Clip** while a clip is playing. On Apple TV, look for these controls in the player or in its transport menu. Resuming a title or playing a downloaded video opens the feature directly. **Start Over** can play a promo when the server has a clip available.
 
 ## Manual Smoke Test
