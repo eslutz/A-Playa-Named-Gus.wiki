@@ -101,6 +101,12 @@ jq empty Resources/Localizable.xcstrings
 
 `Tests/Fixtures/Servers/demo-server.sh` runs a local Jellyfin container over the rights-cleared `sample_media/` folder (git-ignored). Debug builds sign straight in via the `--gus-demo-server` launch argument or the Connect screen's demo button. See `Documentation/AppStore/demo-server.md`.
 
+## Jellyfin promotional playback
+
+In Gus builds with promotional playback, connect to a Jellyfin server running the Projectionist Promos plugin. Open **Settings → Playback** and turn on **Promos Before Movies** or **Promos Before and Between Episodes**. Both are off by default. Gus saves each choice for the signed-in Jellyfin account on that device, including Apple Watch.
+
+The server chooses which trailers, pre-rolls, or announcements to play. Choose **Skip Promotions** during preparation or playback to start the feature, or **Skip Clip** while a clip is playing. On Apple TV, look for these controls in the player or in its transport menu. Resuming a title or playing a downloaded video opens the feature directly. **Start Over** can play a promo when the server has a clip available.
+
 ## Manual Smoke Test
 
 Use a real or demo Jellyfin server and verify:
