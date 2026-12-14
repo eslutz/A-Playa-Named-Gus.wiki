@@ -26,6 +26,8 @@ Photos keep the title and image count outside the image. Slideshow uses the curr
 
 Connect Seerr in Settings → Seerr or from the Discover prompt. Setup and sign-in use the full TV viewport. Search Seerr opens a dedicated search page; catalog browsing does not keep search exposed. Setup and confirmation identify Seerr rather than the Gus onboarding screen. Eligible title details expose Request or Request Seasons beside title information; the request review shows available options before submission. Availability and request permissions come from Seerr, and playback requires a matching title accessible to the Jellyfin account. See [[Discover]].
 
+In **Live TV**, press Up on the first channel to reach the last, or Down on the last to return to the first. In the Guide, Gus looks for an airing at the same time. Press Back from a channel to return to the section selector, or from an airing in the Guide to reach the date control.
+
 Apple TV streams media and does not offer offline downloads or an EPUB reader. Live TV requires a server configured with a tuner and guide. Subtitle and alternate-audio controls require media containing those tracks. Output routing, Top Shelf and television accessibility need verification on the actual device and connected equipment.
 
 ## Client diagnostics (in development)
